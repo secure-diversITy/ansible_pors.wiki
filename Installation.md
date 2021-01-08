@@ -31,7 +31,7 @@ Initialize the PORS variable file:
 cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 ~~~
 
-Now edit `${HOME}/.pors/vars` and configure PORS to your setup.
+For editing `${HOME}/.pors/vars` see next page [Configuration](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration)
 
 ## INTERIM task until full ansible v2 compatible
 
