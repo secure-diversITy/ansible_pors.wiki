@@ -25,6 +25,14 @@ download & install PORS to `/opt/pors`
 git clone https://github.com/secure-diversITy/ansible_pors.git /opt/pors
 ~~~
 
+Initialize the PORS variable file:
+
+~~~
+cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
+~~~
+
+Now edit `${HOME}/.pors/vars` and configure PORS to your setup.
+
 ## INTERIM task until full ansible v2 compatible
 
 download ansible-engine git (will setup ansible v2 in a different path):
