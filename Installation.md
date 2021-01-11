@@ -33,7 +33,9 @@ PORS local repository (3rd party apps, installation packages, ..)
 mkdir -p /opt/pors_repo
 ~~~
 
-download & install PORS to `/opt/pors`
+download & install PORS to `/opt/pors`. 
+
+Note: You can choose another directory but it is recommended to use the default. You need to adjust at least `roles_path` in your `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
 
 ~~~
 git clone https://github.com/secure-diversITy/ansible_pors.git /opt/pors
