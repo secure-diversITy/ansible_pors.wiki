@@ -21,18 +21,21 @@ open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if need
 
 * production
 * development
-* [WIP] staging
+* staging
 
-you can extend that list easily though:
+It is not recommended to change these environment names (will break things).
+
+you can extend that list easily if needed:
+
 1. `cp filter_plugins/linked_apps_development.py filter_plugins/linked_apps_YOUR-NEW-ENV-NAME.py`
 1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
 1. `cp roles/common/templates/ae_deploy_apps_development.yml.j2 roles/common/templates/ae_deploy_apps_YOUR-NEW-ENV-NAME.yml.j2`
 1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
 1. cp -a inventories/development inventories/YOUR-NEW-ENV-NAME
 
-Every inventories sub-directory will be detected by **pors** and displayed on start.
+Every _inventories_ sub-directory will be detected by **pors** on start.
 
-### inventories/[environment]/hosts
+### inventories/[environment]/hosts | hosts_dynamic.gcp.yml
 |type|required|
 |:---|:---|
 |filename|yes|
