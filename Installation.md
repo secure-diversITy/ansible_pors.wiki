@@ -86,10 +86,10 @@ For convenience you can create this profile cmd `/etc/profile.d/pors.sh`:
 PORSPATH=/opt/pors
 PORSINV=/opt/pors_data/inventories
 
-alias pors='cd PORSPATH && ./pors # requires to select an environment on start
-alias pors-prod='cd PORSPATH && ./pors --env production -i $PORSINV/production/hosts'
-alias pors-staging='cd PORSPATH && ./pors --env staging -i $PORSINV/staging/hosts'
-alias pors-dev='cd PORSPATH && ./pors --env development -i $PORSINV/development/hosts'
+alias pors="cd $PORSPATH && ./pors # requires to select an environment on start"
+alias pors-prod="cd $PORSPATH && ./pors --env production -i $PORSINV/production/hosts"
+alias pors-staging="cd $PORSPATH && ./pors --env staging -i $PORSINV/staging/hosts"
+alias pors-dev="cd $PORSPATH && ./pors --env development -i $PORSINV/development/hosts"
 ~~~
 
 ## sudoers config
