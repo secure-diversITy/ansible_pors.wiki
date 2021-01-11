@@ -67,9 +67,9 @@ git clone https://github.com/ansible/ansible.git
 git checkout stable-2.8
 ~~~
 
-## User setup to run PORS (~/.bashrc)
+## User setup to run PORS
 
-PORS will run in its own user space and cannot be started as the PORS user itself nor as user root.
+PORS will run in its own user space and **cannot be started as the PORS user itself** nor as user `root`.
 The reason for this is to be able to track:
 
 1. who is currently using PORS
@@ -91,6 +91,13 @@ alias pors-prod='cd PORSPATH && ./pors --env production -i $PORSINV/production/h
 alias pors-staging='cd PORSPATH && ./pors --env staging -i $PORSINV/staging/hosts'
 alias pors-dev='cd PORSPATH && ./pors --env development -i $PORSINV/development/hosts'
 ~~~
+
+## sudoers config
+
+Edit and install the example sudoers file to be able to run PORS as another user (required).
+
+`cp /opt/pors/EXAMPLES/sudoers.d-example /etc/sudoers.d/pors`
+
 
 ## Configuration
 
