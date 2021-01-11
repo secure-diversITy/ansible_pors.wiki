@@ -39,7 +39,17 @@ Every inventories sub-directory will be detected by **pors** and displayed on st
 
 Your ansible inventory holding all groups and hosts for that environment.
 
-Important: The file HAS TO contain the following in order to work properly:
+There are several options to set your inventory up:
+
+- **Classic static:**
+  - `cp EXAMPLES/inventories/production/hosts.example-static /opt/pors_data/inventories/hosts`
+- **Dynamic (Google CP):** 
+  - `cp EXAMPLES/inventories/production/hosts_dynamic.gcp.yml.example /opt/pors_data/inventories/hostshosts_dynamic.gcp.yml`
+
+Important: 
+
+1. The stanza names (classic) and/or "groups" names (GCP) should not be changed as they are used in several places by ansible later
+1. The file HAS TO contain the following in order to work properly:
 
 ~~~
 [all:vars]
