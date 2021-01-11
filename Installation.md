@@ -13,10 +13,24 @@ The best way to achieve the above is installing ansible v1.9 from your linux dis
 
 ## Basics
 
+### Where to install PORS?
+
+Basically it can run wherever you like - as long as the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md) are met and the system can reach everything it needs to (depends on what you want to do with PORS).
+
+It does not conflict with a splunk installation and does not need much resources (1 CPU, 512 MB RAM). In an existing splunk> environment it should be installed on the MC (aka DMC, aka Management Console) otherwise (i.e. you start from scratch) it is recommended to let it run dedicated on the OS of your choice.
+
+### Setup
+
 create a data directory for PORS (here all inventories and user files will be stored):
 
 ~~~
 mkdir -p /opt/pors_data
+~~~
+
+PORS local repository (3rd party apps, installation packages, ..)
+
+~~~
+mkdir -p /opt/pors_repo
 ~~~
 
 download & install PORS to `/opt/pors`
@@ -25,9 +39,19 @@ download & install PORS to `/opt/pors`
 git clone https://github.com/secure-diversITy/ansible_pors.git /opt/pors
 ~~~
 
-Initialize the PORS variable file:
+Setup PORS user:
+
+You can use any username you like (just requires to change the pors variables) but it is recommended to use the username `pors`.
 
 ~~~
+useradd pors
+~~~
+
+
+Initialize the PORS variable file (PORSUSER is whatever you chosen as PORS user):
+
+~~~
+su - $PORSUSER
 cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 ~~~
 
@@ -43,23 +67,29 @@ git clone https://github.com/ansible/ansible.git
 git checkout stable-2.8
 ~~~
 
-## ~/.bashrc
+## User setup to run PORS (~/.bashrc)
 
-add this to the bashrc of the user who will execute **pors**:
+PORS will run in its own user space and cannot be started as the PORS user itself nor as user root.
+The reason for this is to be able to track:
 
-(change AEINSTPATH if needed)
+1. who is currently using PORS
+1. who did what changes with PORS (future use)
+
+Basically that means: setup your normal user account and login as that user, then start PORS.
+
+For convenience you can create this profile cmd `/etc/profile.d/pors.sh`:
+
+(change PORSPATH and/or PORSINV if needed)
 
 ~~~
-# call ansible engine
-AEINSTPATH=/opt/pors
+# call PORS
+PORSPATH=/opt/pors
+PORSINV=/opt/pors_data/inventories
 
-F_CALLAE(){
-        ARGS="$@"
-        #echo calling ae with $ARGS
-        (cd $AEINSTPATH;./pors $ARGS)
-}
-
-alias pors="F_CALLAE $@"
+alias pors='cd PORSPATH && ./pors # requires to select an environment on start
+alias pors-prod='cd PORSPATH && ./pors --env production -i $PORSINV/production/hosts'
+alias pors-staging='cd PORSPATH && ./pors --env staging -i $PORSINV/staging/hosts'
+alias pors-dev='cd PORSPATH && ./pors --env development -i $PORSINV/development/hosts'
 ~~~
 
 ## Configuration
