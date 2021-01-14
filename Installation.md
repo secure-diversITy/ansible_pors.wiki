@@ -57,14 +57,20 @@ cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 
 For editing `${HOME}/.pors/vars` see next page [Configuration](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration)
 
-## INTERIM task until full ansible v2 compatible
+## install ansible-legacy (interim task until all v1 issues have been resolved)
 
-download ansible-engine git (will setup ansible v2 in a different path):
+download ansible-git (will setup ansible v1.9 in a different path):
 
 ~~~
-mkdir -p /opt/splunk/ansible-git
-git clone https://github.com/ansible/ansible.git
-git checkout stable-2.8
+mkdir -p /opt/ansible-legacy
+git clone https://github.com/ansible/ansible.git /opt/ansible-legacy -b stable-1.9
+~~~
+
+adjust `$HOME/.pors/vars`:
+~~~
+ABIN=/opt/ansible-legacy/ansible-playbook
+A2BIN=<your-ansible-v2-path>/ansible-playbook
+      (usually: /usr/bin/ansible-playbook. Setting this var is mandatory when ABIN has been set!)
 ~~~
 
 ## User setup to run PORS
