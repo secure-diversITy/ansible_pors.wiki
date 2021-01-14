@@ -1,6 +1,6 @@
 ## Before you begin
 
-Check and ensure you met the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/README.md) first
+Check and ensure you met the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md) first
 
 At the moment PORS (Playbooks On Rails for Splunk) is expecting a multi-ansible installation as I currently prepare the full move to ansible v2.
 
@@ -21,24 +21,21 @@ It does not conflict with a splunk installation and does not need much resources
 
 ### Setup
 
-create a data directory for PORS (here all inventories and user files will be stored):
+As recommended in the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md#system) you should have 3 separate partitions already. 
+
+If you want to have everything in 1 partition you need to create the following directories (otherwise skip that and proceed with download & install):
 
 ~~~
-mkdir -p /opt/pors_data
-~~~
-
-PORS local repository (3rd party apps, installation packages, ..)
-
-~~~
-mkdir -p /opt/pors_repo
+mkdir -p /opt/pors_data /opt/pors_repo /opt/pors
 ~~~
 
 download & install PORS to `/opt/pors`. 
 
-Note: You can choose another directory but it is recommended to use the default. You need to adjust at least `roles_path` in your `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
+Note: You can choose another directory but it is recommended to use the default. You need to adjust at least `roles_path` in `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
 
 ~~~
-git clone https://github.com/secure-diversITy/ansible_pors.git /opt/pors
+cd /opt/pors
+git clone https://github.com/secure-diversITy/ansible_pors.git .
 ~~~
 
 Setup PORS user:
@@ -47,6 +44,7 @@ You can use any username you like (just requires to change the pors variables) b
 
 ~~~
 useradd pors
+chown pors:pors -R /opt/pors /opt/pors_data /opt/pors_repo
 ~~~
 
 
@@ -79,27 +77,18 @@ The reason for this is to be able to track:
 
 Basically that means: setup your normal user account and login as that user, then start PORS.
 
-For convenience you can create this profile cmd `/etc/profile.d/pors.sh`:
+For convenience you can create this profile alias file `/etc/profile.d/pors.sh` (change PORSPATH and/or PORSINV if needed):
 
-(change PORSPATH and/or PORSINV if needed)
+`cp /opt/pors/EXAMPLES/pors-server.profile.d-example /etc/profile.d/pors.sh`
 
-~~~
-# call PORS
-PORSPATH=/opt/pors
-PORSINV=/opt/pors_data/inventories
-
-alias pors="cd $PORSPATH && ./pors # requires to select an environment on start"
-alias pors-prod="cd $PORSPATH && ./pors --env production -i $PORSINV/production/hosts"
-alias pors-staging="cd $PORSPATH && ./pors --env staging -i $PORSINV/staging/hosts"
-alias pors-dev="cd $PORSPATH && ./pors --env development -i $PORSINV/development/hosts"
-~~~
 
 ## sudoers config
 
 Edit and install the example sudoers file to be able to run PORS as another user (required).
 
-`cp /opt/pors/EXAMPLES/sudoers.d-example /etc/sudoers.d/pors`
+`cp /opt/pors/EXAMPLES/pors-server.sudoers.d-example /etc/sudoers.d/pors`
 
+(add/change `User_Alias USERAE=` to your needs. Using groups here is recommended) 
 
 ## Configuration
 
