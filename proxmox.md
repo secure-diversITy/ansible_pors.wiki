@@ -8,9 +8,7 @@ This way you can use the full potential of PORS:
 1. install splunk/cribl/.. on that new VM
 1. configure splunk/cribl (e.g. make this splunk install a masternode, lm, ..)
 
-# Requirements
-
-## PORS server
+# Installation
 
 For the latest guide checkout: [Management of Qemu(KVM) Virtual Machines in Proxmox VE cluster](https://docs.ansible.com/ansible/latest/collections/community/general/proxmox_kvm_module.html#ansible-collections-community-general-proxmox-kvm-module)
 
@@ -24,6 +22,8 @@ pip3 install --user virtualenv
 pip3 install --user proxmoxer
 ansible-galaxy collection install community.general
 ~~~
+
+# Configuration
 
 ## Proxmox VE
 
@@ -40,14 +40,20 @@ Create a regular user on each PVE node with the following permissions:
 Create a token API user on each PVE node with the following permissions:
 
 
-### PORS
+## PORS
 
-activate the dynamic inventory and adjust `target_env` (if needed) here:
+### activate the dynamic inventory
+
 ~~~
 mv /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml.example /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml
 ~~~
+adjust `target_env` (if needed)
 
-configure `proxmox` in the variable section:
+### configure `proxmox` in the variable section
 
 `/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
+
+### add the credentials to your `vault`
+
+`ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
