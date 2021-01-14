@@ -40,3 +40,14 @@ Create a regular user on each PVE node with the following permissions:
 Create a token API user on each PVE node with the following permissions:
 
 
+### PORS
+
+activate the dynamic inventory and adjust `target_env` (if needed) here:
+~~~
+mv /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml.example /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml
+edit --> /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml
+~~~
+
+configure proxmox in the variable section:
+
+`/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
