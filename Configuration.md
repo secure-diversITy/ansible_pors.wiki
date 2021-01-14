@@ -1,7 +1,4 @@
-## ${HOME}/.pors/vars
-|type|required|
-|:---|:---|
-|filename|yes|
+# ${HOME}/.pors/vars
 
 open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if needed. Here some good examples:
 
@@ -10,113 +7,100 @@ open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if need
 * **EDITBIN** (if you want to use another editor when editing system local configs)
 * **DEFSPLAPIADMIN** (this user here requires admin perms in splunk. credentials will be requested when needed.)
 
+# Inventories (/opt/pors_data/inventories)
 
-## inventories/[environment]/
-|type|required|
-|:---|:---|
-|directory|yes|
+Initialize your first inventory with:
 
+`cp -a /opt/pors/EXAMPLES/inventories/ /opt/pors_data/`
 
-**pors** is able to use different environments. atm fully supported are:
+PORS is able to use different environments. atm fully supported are:
 
 * production
 * development
 * staging
 
-It is not recommended to change these environment names (will break things).
+When you want to enable `staging` and/or `development` do this afterwards as well:
 
-you can extend that list easily if needed:
+~~~
+cp -a /opt/pors/EXAMPLES/inventories/production /opt/pors_data/inventories/staging
+cp -a /opt/pors/EXAMPLES/inventories/production /opt/pors_data/inventories/development
+~~~
+
+Then adjust `target_env = production` with either staging/development accordingly in these files:
+
+~~~
+/opt/pors_data/inventories/[staging|development]/group_vars/all/outputs.conf.yml
+/opt/pors_data/inventories/[staging|development]/hosts*
+~~~
+
+It is not recommended to change the default `target_env` names production,staging,development (it will break things).
+
+you can extend that list if needed though:
 
 1. `cp filter_plugins/linked_apps_development.py filter_plugins/linked_apps_YOUR-NEW-ENV-NAME.py`
 1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
 1. `cp roles/common/templates/ae_deploy_apps_development.yml.j2 roles/common/templates/ae_deploy_apps_YOUR-NEW-ENV-NAME.yml.j2`
 1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
-1. cp -a inventories/development inventories/YOUR-NEW-ENV-NAME
+1. `cp -a inventories/development inventories/YOUR-NEW-ENV-NAME`
 
-Every _inventories_ sub-directory will be detected by **pors** on start.
+Every _inventories_ sub-directory will be detected by PORS on start.
 
-### inventories/[environment]/hosts | hosts_dynamic.gcp.yml
-|type|required|
-|:---|:---|
-|filename|yes|
+### inventories/[environment]/
+#### hosts | hosts_dynamic.gcp.yml | hosts_dynamic.proxmox.yml | hosts_dynamic.vmware.yml
 
-Your ansible inventory holding all groups and hosts for that environment.
+Your ansible inventory(ies) holding all groups and hosts for that environment.
 
 There are several options to set your inventory up:
 
 - **Classic static:**
-  - `cp EXAMPLES/inventories/production/hosts.example-static /opt/pors_data/inventories/hosts`
-- **Dynamic (Google CP):** 
-  - `cp EXAMPLES/inventories/production/hosts_dynamic.gcp.yml.example /opt/pors_data/inventories/hostshosts_dynamic.gcp.yml`
+  - `cp EXAMPLES/inventories/production/hosts.example-static /opt/pors_data/inventories/[environment]/hosts`
+- **Dynamic (vSphere, Proxmox, Google CP):** 
+   * [VMware vSphere](vsphere)
+   * [Proxmox VE](proxmox)
+   * [Google (GCP)](googlecp)
 
 Important: 
 
 1. The stanza names (classic) and/or "groups" names (GCP) should not be changed as they are used in several places by ansible later
-1. The file HAS TO contain the following in order to work properly:
+1. The hosts file HAS TO be set `target_env` properly in order to work properly
 
-~~~
-[all:vars]
-target_env=YOUR-ENVIRONMENT-NAME
-~~~
+### inventories/[environment]/group_vars/all/
 
-### inventories/[environment]/group_vars/all
-|type|required|
+|filename|description|
 |:---|:---|
-|directory|yes|
+|ansible|Will be used in several tasks (e.g. when using system/local config tasks)|
+|pors|PORS related configurations (e.g. base install path etc)|
+|shelper_installation|The [splunk helper](https://github.com/secure-diversITy/splunk) (shelper) configuration<br>important vars (only one of these can be used the same time!):<br>_install_shelper_git_ -> install shelper from git<br>_install_shelper_pkg_ -> install shelper from a ZIP file<br>_install_shelper_ansible_ -> install shelper from the local ansible repo|
+|splunk_auth|splunk _installation_ and _upgrade_ features|
+|splunk_configuration|if you plan to use the splunk _installation_ feature|
+|splunk_installation||
+|splunk_packages|if you plan to use the splunk _upgrade_ feature|
+|splunk_repository||
+|vault.example|Example vault file (plain-text, do not add/change anything within)|
+|vmtools_installation|if you plan to use the splunk _vmtools_ feature (included in the _installation_ and _upgrade_ feature)|
+|vmtools_packages|if you plan to use the splunk _vmtools_ feature (included in the _installation_ and _upgrade_ feature)|
+|vm_deploy|vSphere, Proxmox, Google Cloud Platform configurations|
 
-Contains variables for ae for all targets/groups
+# Encryption aka vault
 
-#### inventories/[environment]/group_vars/all/ansible
-|type|required|
-|:---|:---|
-|filename|yes|
+## initializing the PORS vault
 
-Set a name to identify this ansible instance. Will be used in several tasks (e.g. when using system/local config tasks)
+PORS depends on using ansible vault so you need to initialize a vault in every `target_env` you have activated:
 
-#### inventories/[environment]/group_vars/all/shelper_installation 
-|type|required|
-|:---|:---|
-|filename|if you plan to use the shelper features|
+`ansible-vault encrypt inventories/[environment]/group_vars/all/vault.example --output inventories/[environment]/group_vars/all/vault.yml`
 
-The [splunk helper](https://github.com/secure-diversITy/splunk) (shelper) configuration
+e.g.:
 
-important vars (only one of these can be used the same time!):
-* _install_shelper_git_ -> install shelper from git
-* _install_shelper_pkg_ -> install shelper from a ZIP file
-* _install_shelper_ansible_ -> install shelper from the local ansible repo
+`ansible-vault encrypt inventories/production/group_vars/all/vault.example --output inventories/production/group_vars/all/vault.yml`
 
-#### inventories/[environment]/group_vars/all/splunk_auth 
-|type|required|
-|:---|:---|
-|filename|if you plan to use the splunk _installation_ feature|
+**The given password will be asked by PORS on every start-up to unlock the vault.** That also means every user who is using PORS need to know that password. In theory ansible-vault can handle multiple id's and so multiple passwords but that is not supported by PORS.
 
-#### inventories/[environment]/group_vars/all/splunk_configuration 
-|type|required|
-|:---|:---|
-|filename|if you plan to use the splunk _installation_ feature
+## Setup your vault
 
-#### inventories/[environment]/group_vars/all/splunk_installation
-|type|required|
-|:---|:---|
-|filename|yes|
+Now that you have an encrypted vault it is time to setup all credentials within:
 
-#### inventories/[environment]/group_vars/all/splunk_packages
-|type|required|
-|:---|:---|
-|filename|if you plan to use the splunk _upgrade_ feature
+`ansible-vault edit /opt/pors_data/inventories/[environment]/group_vars/all/vault.yml --ask-vault-pass`
 
-#### inventories/[environment]/group_vars/all/splunk_repository 
-|type|required|
-|:---|:---|
-|filename|yes|
+e.g.:
 
-#### inventories/[environment]/group_vars/all/vmtools_installation
-|type|required|
-|:---|:---|
-|filename|if you plan to use the splunk _vmtools_ feature (included in the _installation_ and _upgrade_ feature)
-
-#### inventories/[environment]/group_vars/all/vmtools_packages
-|type|required|
-|:---|:---|
-|filename|if you plan to use the splunk _vmtools_ feature (included in the _installation_ and _upgrade_ feature)
-
+`ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
