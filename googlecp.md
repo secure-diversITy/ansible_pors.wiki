@@ -8,9 +8,7 @@ This way you can use the full potential of PORS:
 1. install splunk/cribl/.. on that new VM
 1. configure splunk/cribl (e.g. make this splunk install a masternode, lm, ..)
 
-# Requirements
-
-## PORS server
+# Installation
 
 For the latest guide checkout: [Ansible Google Platform Guide](https://docs.ansible.com/ansible/latest/scenario_guides/guide_gce.html)
 
@@ -21,18 +19,26 @@ pip install requests google-auth
 ansible-galaxy collection install community.general
 ~~~
 
+# Configuration
+
 ## GCP
 
 see above guide
 
 ## PORS
 
-activate the dynamic inventory and adjust projects, regions here:
+### activate the dynamic inventory
+
 ~~~
 mv /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml.example /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 ~~~
+(adjust projects, regions)
 
-configure `googlecp` in the variable section:
+### configure `googlecp` in the variable section
 
 `/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
+
+### add the credentials to your `vault`
+
+`ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
