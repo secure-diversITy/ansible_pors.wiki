@@ -48,6 +48,6 @@ mv /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml.example /opt/
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.proxmox.yml
 ~~~
 
-configure proxmox in the variable section:
+configure `proxmox` in the variable section:
 
 `/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
