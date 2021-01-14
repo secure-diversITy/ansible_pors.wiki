@@ -1,0 +1,91 @@
+# About
+
+PORS allows to deploy and manage your splunk/cribl/... instances.
+This way you can use the full potential of PORS:
+
+1. deploy a new VM
+1. configure VM hardware
+1. install splunk/cribl/.. on that new VM
+1. configure splunk/cribl (e.g. make this splunk install a masternode, lm, ..)
+
+# Requirements
+
+## PORS server
+
+For the latest guide checkout: [Ansible for VMware](https://docs.ansible.com/ansible/latest/scenario_guides/vmware_scenarios/vmware_intro.html)
+
+Basically it should be just: 
+
+`pip install --upgrade git+https://github.com/vmware/vsphere-automation-sdk-python.git` 
+
+
+## vSphere (or ESXi when standalone)
+
+Create an ansible user with the following permissions:
+
+##### Datastore
+
+ * Allocate space
+    
+##### Network
+
+ * Assign network
+
+##### Resource
+
+ * Assign virtual machine to resource pool
+    
+##### Virtual machine
+
+ * Change Configuration
+    * Acquire disk lease
+    * Add existing disk
+    * Add new disk
+    * Add or remove device
+    * Advanced configuration
+    * Change CPU count
+    * Change Memory
+    * Change Settings
+    * Change Swapfile placement
+    * Change resource
+    * Configure Host USB device
+    * Configure Raw device
+    * Configure managedBy
+    * Display connection settings
+    * Extend virtual disk
+    * Modify device settings
+    * Query Fault Tolerance compatibility
+    * Query unowned files
+    * Reload from path
+    * Remove disk
+    * Rename
+    * Reset guest information
+    * Set annotation
+    * Toggle disk change tracking
+    * Toggle fork parent
+    * Upgrade virtual machine compatibility
+    * privilege.VirtualMachine.Config.Unlock.label
+ * Edit Inventory
+    * Create from existing
+ * Guest operations
+    * Guest operation modifications
+ * Interaction
+    * Pause or Unpause (not used atm)
+    * Power off
+    * Power on
+ * Provisioning
+    * Allow disk access
+    * Allow file access
+    * Allow read-only disk access
+    * Allow virtual machine download
+    * Allow virtual machine files upload
+    * Clone template
+    * Clone virtual machine
+    * Create template from virtual machine
+    * Customize guest
+    * Deploy template
+    * Mark as template
+    * Mark as virtual machine
+    * Modify customization specification
+    * Promote disks
+    * Read customization specifications
