@@ -89,3 +89,15 @@ Create an ansible user with the following permissions:
     * Modify customization specification
     * Promote disks
     * Read customization specifications
+
+### PORS
+
+activate the dynamic inventory and adjust `target_env` (if needed) here:
+~~~
+mv /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml.example /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
+edit --> /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
+~~~
+
+configure `vsphere` in the variable section:
+
+`/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
