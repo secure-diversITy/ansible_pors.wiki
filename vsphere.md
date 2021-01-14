@@ -92,12 +92,15 @@ Create an ansible user with the following permissions:
 
 ### PORS
 
-activate the dynamic inventory and adjust `target_env` (if needed) here:
+configure `vsphere` in the variable section:
+
+`/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
+
+activate the dynamic inventory:
+
 ~~~
 mv /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml.example /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
 ~~~
+adjust `target_env` (if needed) and replace `<replace-this-as-in-vm_deploy.yml>` with what you defined in `vm_deploy.yml` above
 
-configure `vsphere` in the variable section:
-
-`/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
