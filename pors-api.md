@@ -1,3 +1,4 @@
+~~~
 Batch / API mode: !!!WORK-IN-PROGRESS!!!
 ------------------------------------------
 Enables full automated way of using PORS
@@ -29,3 +30,4 @@ Enables full automated way of using PORS
                     Example:
                     If you set --deployapp "my-app|my-other-app" it will match my-app and my-other-app - but also my-app-bla, my-apps, etc
                     If you want to ensure that only the name "my-app" matches use the $ char at the end: like --deployapp "my-app$|my-other-app"
+~~~
