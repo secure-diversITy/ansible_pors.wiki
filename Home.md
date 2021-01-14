@@ -1,7 +1,7 @@
 
 ## Index
 
-* [Installation](../Installation)
+* [Installation](Installation)
 * [Configuration](../Configuration)
    * [VMware vSphere](../vsphere)
    * [Proxmox VE](../proxmox)
