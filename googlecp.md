@@ -33,6 +33,6 @@ mv /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml.example /opt/pors
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 ~~~
 
-configure googlecp in the variable section:
+configure `googlecp` in the variable section:
 
 `/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
