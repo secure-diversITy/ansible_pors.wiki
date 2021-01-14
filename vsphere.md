@@ -8,9 +8,7 @@ This way you can use the full potential of PORS:
 1. install splunk/cribl/.. on that new VM
 1. configure splunk/cribl (e.g. make this splunk install a masternode, lm, ..)
 
-# Requirements
-
-## PORS server
+# Installation
 
 For the latest guide checkout: [Ansible for VMware](https://docs.ansible.com/ansible/latest/scenario_guides/vmware_scenarios/vmware_intro.html)
 
@@ -18,6 +16,7 @@ Basically it should be just:
 
 `pip install --upgrade git+https://github.com/vmware/vsphere-automation-sdk-python.git` 
 
+# Configuration
 
 ## vSphere (or ESXi when standalone)
 
@@ -90,13 +89,13 @@ Create an ansible user with the following permissions:
     * Promote disks
     * Read customization specifications
 
-### PORS
+## PORS
 
-configure `vsphere` in the variable section:
+### configure `vsphere` in the variable section
 
 `/opt/pors_data/inventories/production/group_vars/all/vm_deploy.yml`
 
-activate the dynamic inventory:
+### Optional: activate the dynamic inventory
 
 ~~~
 mv /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml.example /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
@@ -104,3 +103,6 @@ edit --> /opt/pors_data/inventories/production/hosts_dynamic.vmware.yml
 ~~~
 adjust `target_env` (if needed) and replace `<replace-this-as-in-vm_deploy.yml>` with what you defined in `vm_deploy.yml` above
 
+### add the credentials to your `vault`
+
+`ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
