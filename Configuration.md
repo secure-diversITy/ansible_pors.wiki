@@ -2,8 +2,8 @@
 
 open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if needed. Here some good examples:
 
-* **ABIN** (if not in your default path)
-* **A2PATH** (if ansible v2 is installed elsewhere)
+* **ADIR** (if not using /opt/pors)
+* **DATADIR** (if not using /opt/pors_data)
 * **EDITBIN** (if you want to use another editor when editing system local configs)
 * **DEFSPLAPIADMIN** (this user here requires admin perms in splunk. credentials will be requested when needed.)
 
