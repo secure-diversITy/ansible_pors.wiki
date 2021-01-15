@@ -15,6 +15,7 @@ It is a higly recommended configuring splunk instances in the following order to
 1. LicenseMaster
 1. DeploymentServer
 1. any standalone (i.e **NOT** clustered) SearchHeads
+1. ActiveInput's (e.g. DB-Connect instances, opsec lea etc)
 1. all HeavyForwarders
 1. Deployer
 1. all SHC members
@@ -23,7 +24,7 @@ It is a higly recommended configuring splunk instances in the following order to
 ### This PORS action item will
 
 - fully automate the configuration of the selected splunk type
-- re-apply any changed item when needed (settings are [idempotent](https://en.wikipedia.org/wiki/Idempotence))
+- re-apply any changed item when needed only (settings are [idempotent](https://en.wikipedia.org/wiki/Idempotence))
 
 ### This PORS action item will not
 
