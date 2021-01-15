@@ -109,7 +109,12 @@ e.g.:
 
 Install your Splunk license(s) in PORS like this:
 
-`mkdir -p /opt/pors_repo/licenses/enterprise/`
+~~~
+mkdir -p /opt/pors_repo/[environment]/licenses/enterprise/
+
+e.g:
+mkdir -p /opt/pors_repo/production/licenses/enterprise/
+~~~
 
 Now place any license file you want to have available in that directory. These get copied to the LM when choosing to configure the LM. Same applies if you get a new license or extend your existing license, just place all license files here.
 
