@@ -22,8 +22,8 @@ PORS is able to use different environments. atm fully supported are:
 When you want to enable `staging` and/or `development` do this afterwards as well:
 
 ~~~
-cp -a /opt/pors/EXAMPLES/inventories/production /opt/pors_data/inventories/staging
-cp -a /opt/pors/EXAMPLES/inventories/production /opt/pors_data/inventories/development
+cp -a /opt/pors/EXAMPLES/inventories/production/* /opt/pors_data/inventories/staging
+cp -a /opt/pors/EXAMPLES/inventories/production/* /opt/pors_data/inventories/development
 ~~~
 
 Then adjust `target_env = production` with either staging/development accordingly in these files:
