@@ -2,15 +2,23 @@
 
 ### Setup
 
-* [Installation](Installation)
-* [Configuration](Configuration)
-  * [VMware vSphere](vsphere)
-  * [Proxmox VE](proxmox)
-  * [Google (GCP)](googlecp)
+1. [Installation](Installation)
+1. [Configuration](Configuration) (general)
+   * [VMware vSphere](vsphere)
+   * [Proxmox VE](proxmox)
+   * [Google (GCP)](googlecp)
 
-### Usage
+### First steps in PORS
 
-* [First Steps with PORS](first_steps)
+1. [Deploy your infrastructure](first_deploy)
+1. [Install splunk](install_splunk)
+1. [Configure splunk instances](conf_splunk)
+
+### Maintenance tasks in PORS
+
+* [Upgrade splunk](upgrade_splunk)
+* [App deploy/remove](app_management)
+* [Manage system/local anywhere](system_local_mgm)
 
 ### Advanced
 
