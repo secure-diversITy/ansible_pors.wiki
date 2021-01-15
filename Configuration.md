@@ -104,3 +104,13 @@ Now that you have an encrypted vault it is time to setup all credentials within:
 e.g.:
 
 `ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
+
+# Splunk License
+
+Installing your Splunk license in PORS like this:
+
+`mkdir -p /opt/pors_repo/licenses/enterprise/`
+
+Now place any license file you want to have available in that directory. These get copied to the LM when choosing to configure the LM. Same applies if you get a new license or extend your existing license, just place all license files here.
+
+Once done open PORS and choose **(Re-)Configure -> LicenseMaster** and restart the LM afterwards.
