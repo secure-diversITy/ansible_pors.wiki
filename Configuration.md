@@ -105,9 +105,9 @@ e.g.:
 
 `ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
 
-# Splunk License
+# Splunk License(s)
 
-Install your Splunk license in PORS like this:
+Install your Splunk license(s) in PORS like this:
 
 `mkdir -p /opt/pors_repo/licenses/enterprise/`
 
