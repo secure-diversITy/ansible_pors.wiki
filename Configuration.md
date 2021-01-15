@@ -107,7 +107,7 @@ e.g.:
 
 # Splunk License
 
-Installing your Splunk license in PORS like this:
+Install your Splunk license in PORS like this:
 
 `mkdir -p /opt/pors_repo/licenses/enterprise/`
 
