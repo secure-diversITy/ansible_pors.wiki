@@ -118,4 +118,4 @@ mkdir -p /opt/pors_repo/production/licenses/enterprise/
 
 Now place any license file you want to have available in that directory. These get copied to the LM when choosing to configure the LM. Same applies if you get a new license or extend your existing license, just place all license files here.
 
-Once done open PORS and choose **(Re-)Configure -> LicenseMaster** and restart the LM afterwards.
+Once done open PORS and choose **Configure -> LicenseMaster** to (re-)apply the configuration and restart the LM afterwards.
