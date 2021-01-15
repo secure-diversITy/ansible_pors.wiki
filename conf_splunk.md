@@ -35,10 +35,10 @@ It is a higly recommended configuring splunk instances in the following order to
 Some actions like:
 
 - add a new / extended license(s) -> Role LicenseMaster
-- deploying new splunk instances -> Role ManagementConsole (see the following)
+- adding foreign splunk instances -> Role ManagementConsole (see the following)
 
 will likely require to re-apply the splunk role. 
 
-Besides the license topic PORS should take care of that when e.g. deploying a new peernode etc automatically but if the instance was not installed by PORS or was already existing before you setup PORS you would need to re-apply the ManagementConsole role to make them appear in the MC etc.
+PORS should take care of adding a new instance to the ManagementConsole when deploying a new instance automatically but if the instance was not installed by PORS or was already existent before you had setup PORS you would need to re-apply the ManagementConsole role to make them appear in the MC etc.
 
-Other possible use-cases are when you change something, e.g the replication factor in your indexer cluster etc. Then you would re-apply MasterNode and PeerNode roles to push these changes out.
+Other possible use-cases are when you change something, e.g the replication factor in your indexer cluster etc. Then you would re-apply _MasterNode_ and _PeerNode_ roles to push these changes out.
