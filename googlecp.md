@@ -42,3 +42,7 @@ edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 ### add the credentials to your `vault`
 
 `ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
+
+### init the default `vm_recipes`
+
+see [VM recipes](vm_recipes) to initialize the default and your custom hardware configuration settings.
