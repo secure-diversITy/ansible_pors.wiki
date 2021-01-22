@@ -1,4 +1,4 @@
-## About
+## Extending / Customizing PORS
 
 PORS comes with a whole bunch of roles and playbooks but sometimes that is not enough - or the way how PORS handles things does not met your requirements.
 
