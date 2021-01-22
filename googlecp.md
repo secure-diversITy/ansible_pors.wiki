@@ -23,7 +23,9 @@ ansible-galaxy collection install community.general
 
 ## GCP
 
-see above guide
+see above guide.
+
+Current available Ansible modules (only a small subset is used in PORS) can be found: [here](https://docs.ansible.com/ansible/latest/collections/google/cloud/index.html)
 
 ## PORS
 
