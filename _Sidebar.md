@@ -22,4 +22,5 @@
 
 ##### Advanced
 
+* [Customize](customize)
 * [PORS API](pors-api)
