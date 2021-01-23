@@ -45,6 +45,41 @@ edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 
 `ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
 
-### init the default `vm_recipes`
+### Init the default `vm_recipes`
 
 see [VM recipes](vm_recipes) to initialize the default and your custom hardware configuration settings.
+
+#### Recommended hardware setup (`vm_recipes`)
+
+Most important variable here is the [GCP machine type](https://cloud.google.com/compute/docs/machine-types) defined in:
+
+`VM_GOOGLECP_MTYPE`
+
+As the type depends on the splunk role it should be set in every role specific hardware-config file.<br/>
+The PORS default is to take the `VMCPU` value (`n1-standard-${VMCPU}`) which can be adjusted as you like (or set to any custom type).
+
+The following are splunk's and PORS recommendations, types marked with a (*) are the
+most preferred ones while it always depends on your own requirements, of course.
+
+**splunk's [recommendations](https://www.splunk.com/en_us/partners/solutions/google-cloud.html):**
+
+**Indexer:**
+* `n1-standard-16` -> Up to 100 GB / day
+* `n1-standard-32` * -> 100 -250 GB / day
+
+**Searchhead, Active Input (db-connect etc):**
+* `n1-standard-16` * -> Up to 100 concurrent(!) users (also depends on saved searches schedule)
+* `n1-standard-32` -> 100 -250 concurrent(!) users (also depends on saved searches schedule)
+
+**DeploymentServer, LicenseMaster, MasterNode, MonitoringConsole:**
+* `n1-standard-8` | `n1-highcpu-8` *
+
+##### extended PORS recommendations:
+
+**SHC Deployer:**
+* `n1-standard-2` *
+
+**HeavyForwarder:**
+* `n1-standard-4` -> Up to 50 GB / day (highly depends on TA load)
+* `n1-highcpu-8` * -> 50 - 100 GB / day (highly depends on TA load)
+* `n1-standard-16` -> 100 -200 GB / day (highly depends on TA load)
