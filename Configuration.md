@@ -68,7 +68,6 @@ Important:
 
 |filename|description|
 |:---|:---|
-|ansible|Will be used in several tasks (e.g. when using system/local config tasks)|
 |pors|PORS related configurations (e.g. base install path etc)|
 |shelper_installation|The [splunk helper](https://github.com/secure-diversITy/splunk) (shelper) configuration<br>important vars (only one of these can be used the same time!):<br>_install_shelper_git_ -> install shelper from git<br>_install_shelper_pkg_ -> install shelper from a ZIP file<br>_install_shelper_ansible_ -> install shelper from the local ansible repo|
 |splunk_auth|splunk _installation_ and _upgrade_ features|
