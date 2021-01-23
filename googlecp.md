@@ -51,12 +51,12 @@ see [VM recipes](vm_recipes) to initialize the default and your custom hardware 
 
 #### Recommended hardware setup (`vm_recipes`)
 
-Most important variable here is the [GCP machine type](https://cloud.google.com/compute/docs/machine-types) defined in:
+Most important variable here is the [GCP machine type](https://cloud.google.com/compute/docs/machine-types) defined in `pors_hardware-config_<role>.config`:
 
 `VM_GOOGLECP_MTYPE`
 
 As the type depends on the splunk role it should be set in every role specific hardware-config file.<br/>
-The PORS default is to take the `VMCPU` value (`n1-standard-${VMCPU}`) which can be adjusted as you like (or set to any custom type).
+The PORS default is to take the `VMCPU` value (`n1-standard-${VMCPU}`) but it can be adjusted as you like (or set to any custom type).
 
 The following are splunk's and PORS recommendations, types marked with a (*) are the
 most preferred ones while it always depends on your own requirements, of course.
