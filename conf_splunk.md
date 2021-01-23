@@ -10,9 +10,9 @@ PORS will do all the hard configuration stuff for you.
 
 It is a higly recommended configuring splunk instances in the following order to avoid configuration issues:
 
+1. LicenseMaster
 1. MasterNode
 1. all PeerNodes
-1. LicenseMaster
 1. DeploymentServer
 1. any standalone (i.e **NOT** clustered) SearchHeads
 1. ActiveInput's (e.g. DB-Connect instances, opsec lea etc)
