@@ -4,7 +4,7 @@ Basically PORS can run wherever you like - as long as the requirements are met a
 
 PORS also does not conflict with a splunk installation and does not need much resources.
 
-In an existing splunk> environment it might be installed on the MC (aka DMC, aka Management Console, aka Monitoring Console) otherwise (i.e. you start from scratch) it is recommended to let it run dedicated on the OS of your choice.
+In an existing splunk> environment it might be installed on the MC (aka DMC, aka Management Console, aka Monitoring Console) but if possible it is recommended to let it run dedicated on the OS of your choice instead.
 
 The following is the recommended setup for your PORS server:
 
