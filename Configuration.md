@@ -86,11 +86,11 @@ Important:
 
 PORS depends on using ansible vault so you need to initialize a vault in every `target_env` you have activated:
 
-`ansible-vault encrypt inventories/[environment]/group_vars/all/vault.example --output inventories/[environment]/group_vars/all/vault.yml`
+`ansible-vault encrypt inventories/[environment]/group_vars/all/vault.yml-example --output inventories/[environment]/group_vars/all/vault.yml`
 
 e.g.:
 
-`ansible-vault encrypt inventories/production/group_vars/all/vault.example --output inventories/production/group_vars/all/vault.yml`
+`ansible-vault encrypt inventories/production/group_vars/all/vault.yml-example --output inventories/production/group_vars/all/vault.yml`
 
 **The given password will be asked by PORS on every start-up to unlock the vault.** That also means every user who is using PORS need to know that password. In theory ansible-vault can handle multiple id's and so multiple passwords but that is not supported by PORS.
 
