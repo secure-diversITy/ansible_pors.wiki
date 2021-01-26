@@ -32,13 +32,13 @@ The following is needed to be installed on your PORS server:
 
 ### Where to install PORS?
 
-Basically it can run wherever you like - as long as the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md) are met and the system can reach everything it needs to (depends on what you want to do with PORS).
+Basically it can run wherever you like - as long as the [requirements](#pors-requirements) are met and the system can reach everything it needs to (depends on what you want to do with PORS).
 
 It does not conflict with a splunk installation and does not need much resources (1 CPU, 512 MB RAM). In an existing splunk> environment it should be installed on the MC (aka DMC, aka Management Console) otherwise (i.e. you start from scratch) it is recommended to let it run dedicated on the OS of your choice.
 
 ### Setup
 
-As recommended in the [requirements](#PORS_requirements) you should have 3 separate partitions already. 
+As recommended in the [requirements](#pors-requirements) you should have 3 separate partitions already. 
 
 If you want to have everything in 1 partition you need to create the following directories (otherwise skip that and proceed with download & install):
 
