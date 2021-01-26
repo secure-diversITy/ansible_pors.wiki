@@ -1,6 +1,6 @@
 ## Before you begin
 
-Check and ensure you met the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md) first
+_**(The following might not be needed anymore, WIP, PORS v4.0 BETA)**_
 
 At the moment PORS (Playbooks On Rails for Splunk) is expecting a multi-ansible installation as I currently prepare the full move to ansible v2.
 
@@ -17,14 +17,16 @@ The best way to achieve the above is installing ansible v1.9 from your linux dis
 
 The following is needed to be installed on your PORS server:
 
-- vim
-- git
-- ansible (min = 2.8, max = 2.9)
-- dialog
-- python >= v2.7
-- python >= v3.x (Proxmox VE, but as v3 is the future more and more things will depend on it)
-- openssh (client +server)
-- libselinux-python*
+- `bash` (no other shell supported)
+- `vim`
+- `git` (client)
+- `ansible` (min = 2.8, max = 2.9)
+- `dialog`
+- `python` >= v2.7
+- `python` >= v3.x (Proxmox VE, but as v3 is the future more and more things will depend on it)
+- `openssh` (client +server)
+- several standard GNU linux tools like: `grep`, `sed`, `tar`, `cat`
+- `libselinux-python`* (RHEL) | `python3-selinux`* (SuSE)
 
 (*) _Some ansible modules (like the standard "copy") will require selinux bindings even though you do not make any use of selinux at all. So it is required to have it installed on the PORS server_
 
@@ -36,7 +38,7 @@ It does not conflict with a splunk installation and does not need much resources
 
 ### Setup
 
-As recommended in the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md#system) you should have 3 separate partitions already. 
+As recommended in the [requirements](#PORS_requirements) you should have 3 separate partitions already. 
 
 If you want to have everything in 1 partition you need to create the following directories (otherwise skip that and proceed with download & install):
 
@@ -73,6 +75,8 @@ cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 For editing `${HOME}/.pors/vars` see next page [Configuration](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration)
 
 ## install ansible-legacy (interim task until all v1 issues have been resolved)
+
+_**(The following might not be needed anymore, WIP, PORS v4.0 BETA)**_
 
 download ansible-git (will setup ansible v1.9 in a different path):
 
