@@ -21,7 +21,8 @@ The following is needed to be installed on your PORS server:
 - git
 - ansible (min = 2.8, max = 2.9)
 - dialog
-- python >= v2.7 
+- python >= v2.7
+- python >= v3.x (Proxmox VE, but as v3 is the future more and more things will depend on it)
 - openssh (client +server)
 - libselinux-python*
 
