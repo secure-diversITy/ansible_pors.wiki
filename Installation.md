@@ -13,6 +13,20 @@ The best way to achieve the above is installing ansible v1.9 from your linux dis
 
 ## Basics
 
+### PORS requirements
+
+The following is needed to be installed on your PORS server:
+
+- vim
+- git
+- ansible (min = 2.8, max = 2.10)
+- dialog
+- python >= v2.7 
+- openssh (client +server)
+- libselinux-python*
+
+(*) _Some ansible modules (like the standard "copy") will require selinux bindings even though you do not make any use of selinux at all. So it is required to have it installed on the PORS server_
+
 ### Where to install PORS?
 
 Basically it can run wherever you like - as long as the [requirements](https://github.com/secure-diversITy/ansible_pors/blob/stable/REQUIREMENTS.md) are met and the system can reach everything it needs to (depends on what you want to do with PORS).
