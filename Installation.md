@@ -26,8 +26,8 @@ The following is the recommended setup for your PORS server:
 
 #### Disks/Partitions
 
-- **20 GB:** `/` (OS) (size and other partitions are up to you. it can be just like your standard OS setup)
-- **20 GB:** `/opt` (this amount of space should be available for just PORS, so if you have other applications installed in `/opt` adjust that value accordingly)
+- **20 GB:** `/` for the OS (size and other partitions are up to you. it can be just like your standard OS setup)
+- **20 GB:** `/opt` for PORS (this amount of space should be available for just PORS, so if you have other applications installed in `/opt` adjust that value accordingly)
 
 Create the following directories:
 
