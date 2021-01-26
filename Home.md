@@ -4,10 +4,12 @@
 ### Setup
 
 1. [Installation](Installation)
-1. [Configuration](Configuration) (general)
+1. [Configuration](Configuration)
+1. Cloud setup:
    * [VMware vSphere](vsphere)
    * [Proxmox VE](proxmox)
    * [Google (GCP)](googlecp)
+   * [VM recipes](vm_recipes)
 
 ### First steps in PORS
 
