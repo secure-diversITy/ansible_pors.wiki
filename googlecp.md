@@ -17,7 +17,6 @@ Basically it should be just:
 ~~~
 su - pors
 pip2 install --user requests google-auth
-pip3 install --user requests google-auth
 ansible-galaxy collection install community.general
 ~~~
 
