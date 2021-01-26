@@ -30,13 +30,25 @@ Current available Ansible modules (only a small subset is used in PORS) can be f
 
 ## PORS
 
+In theory it is possible to use multiple hosts files but PORS depends on 1 hosts file for each inventory.<br/>
+For GCP you have the choice between the classical static one or the dynamic one (choose one).
+
+### activate the static inventory
+
+~~~
+mv /opt/pors_data/inventories/production/hosts.example-static /opt/pors_data/inventories/production/hosts
+edit --> /opt/pors_data/inventories/production/hosts
+~~~
+
 ### activate the dynamic inventory
 
 ~~~
 mv /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml.example /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 ~~~
-(adjust projects, regions)
+(replace `<my-project>` in all variables you find there (region, id, ..)
+
+If you choose the dynamic inventory do not forget to modify `/etc/profile.d/pors.sh` to point to `hosts_dynamic.gcp.yml` instead of `hosts`
 
 ### configure `googlecp` in the variable section
 
@@ -46,9 +58,13 @@ edit --> /opt/pors_data/inventories/production/hosts_dynamic.gcp.yml
 
 `ansible-vault edit /opt/pors_data/inventories/production/group_vars/all/vault.yml --ask-vault-pass`
 
-### Init the default `vm_recipes`
+### Initialize the `vm_recipes`
 
-see [VM recipes](vm_recipes) to initialize the default and your custom hardware configuration settings.
+Follow:
+
+*  [VM recipes](vm_recipes) 
+
+to initialize the defaults and your custom hardware configuration settings.
 
 #### Recommended hardware setup (`vm_recipes`)
 
