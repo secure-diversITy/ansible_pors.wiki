@@ -5,7 +5,7 @@ PORS is able to deploy a blank VM on supported cloud providers (see [Configurati
 1. Follow all configuration instructions according to your virtual environment
 1. start PORS
 1. select "VM-Management"
-1. select your cloud environment
+1. select your target
 1. follow the instructions
 
 This PORS action item will:
