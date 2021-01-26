@@ -15,7 +15,9 @@ For the latest guide checkout: [Ansible Google Platform Guide](https://docs.ansi
 Basically it should be just: 
 
 ~~~
-pip install requests google-auth
+su - pors
+pip2 install --user requests google-auth
+pip3 install --user requests google-auth
 ansible-galaxy collection install community.general
 ~~~
 
