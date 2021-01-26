@@ -19,7 +19,7 @@ The following is needed to be installed on your PORS server:
 
 - vim
 - git
-- ansible (min = 2.8, max = 2.10)
+- ansible (min = 2.8, max = 2.9)
 - dialog
 - python >= v2.7 
 - openssh (client +server)
