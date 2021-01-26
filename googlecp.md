@@ -16,7 +16,7 @@ Basically it should be just:
 
 ~~~
 su - pors
-pip2 install --user requests google-auth
+pip2 install --user requests google-auth (if you want to use the GCP dynamic inventory)
 ansible-galaxy collection install community.general
 ~~~
 
