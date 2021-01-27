@@ -19,12 +19,13 @@ su - pors
 pip3 install --user requests google-auth
 ansible-galaxy collection install community.general
 ~~~
+_(PORS requires the more recent community version of GCP, i.e. not the builtin ansible implementation)_
 
-if you get an error with `setuptools` installation this might can solve with an older version:
+if you get an error with `setuptools` installation this might can be solved with a specific version:
 
 ~~~
 pip install --user "setuptools==44.1.1"
-(v44.1.1 is the latest working version for python2)
+(just an example. v44.1.1 is the latest working version for python2)
 ~~~
 
 # Configuration
