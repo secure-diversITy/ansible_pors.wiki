@@ -16,8 +16,15 @@ Basically it should be just:
 
 ~~~
 su - pors
-pip2 install --user requests google-auth (if you want to use the GCP dynamic inventory)
+pip3 install --user requests google-auth
 ansible-galaxy collection install community.general
+~~~
+
+if you get an error with `setuptools` installation this might can solve with an older version:
+
+~~~
+pip install --user "setuptools==44.1.1"
+(v44.1.1 is the latest working version for python2)
 ~~~
 
 # Configuration
