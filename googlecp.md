@@ -17,7 +17,7 @@ Basically it should be just:
 ~~~
 su - pors
 pip3 install --user requests google-auth
-ansible-galaxy collection install community.general
+ansible-galaxy collection install google.cloud
 ~~~
 _(PORS requires the more recent community version of GCP, i.e. not the builtin ansible implementation)_
 
