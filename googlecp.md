@@ -19,7 +19,7 @@ su - pors
 pip3 install --user requests google-auth
 ansible-galaxy collection install google.cloud
 ~~~
-_(PORS requires the more recent community version of GCP, i.e. not the builtin ansible implementation)_
+_(PORS requires the more recent [community version of GCP](https://github.com/ansible-collections/google.cloud), i.e. not the builtin ansible implementation)_
 
 if you get an error with `setuptools` installation this might can be solved with a specific version:
 
