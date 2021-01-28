@@ -57,7 +57,7 @@ The following is needed to be installed on your PORS server:
 - `python` >= v3.x (Proxmox VE, but as v3 is the future more and more things will depend on it)
 - `openssh` (client +server)
 - several standard GNU linux tools like: `grep`, `sed`, `tar`, `cat`
-- `libselinux-python + libselinux-python3`* (RHEL) | `python3-selinux`* (SuSE)
+- python bindings for selinux*: `libselinux-python + libselinux-python3` (RHEL) | `python3-selinux` (SuSE)
 
 (*) _Some ansible modules (like the standard "copy") will require selinux bindings even though you do not make any use of selinux at all. So it is required to have it installed on the PORS server_
 
