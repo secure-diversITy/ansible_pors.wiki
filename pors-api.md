@@ -1,6 +1,6 @@
 ## About
 
-The API is heavily used by the `deploy` action since years.<br/>
+The `deploy` action (`--action deploy`) is in use since years so can be considered as 'stable'.<br/>
 Anything else is under WIP so should be used with care.
 
 
