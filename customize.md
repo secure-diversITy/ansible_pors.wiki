@@ -31,12 +31,16 @@ PORS comes with a whole bunch of roles and playbooks but sometimes that is not e
 
 For this it is highly recommended to NOT do any changes within the main PORS installation directory (usually `/opt/pors`) but instead make use of custom roles and playbooks folders.
 
-The default paths for your custom roles and playbooks:
+The default paths for any custom stuff are:
 
 ~~~
 /opt/pors_data/custom/roles
 /opt/pors_data/custom/playbooks
+/opt/pors_data/custom/filter_plugins
+/opt/pors_data/custom/callback_plugins
 ~~~
+
+**There is no need to do anything when you stick with these paths!**
 
 If you want to user **other** paths you have to modify the PORS ansible.cfg here:
 
