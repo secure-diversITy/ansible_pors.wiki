@@ -2,7 +2,7 @@
 
 ## Custom inventory names / environments
 
-PORS comes with 3 static names for managing your environments: production|staging|development. If that does not fit your naming schemes simply add new environment names!
+PORS comes with 3 static names for managing your environments: `production|staging|development`. If that does not fit your naming schemes simply add new environment names!
 
 First of all you need to define an environment name. Avoid dashes within, Ansible don't like that ;) <br/>
 As an example we use here the new environment name `testing`:
