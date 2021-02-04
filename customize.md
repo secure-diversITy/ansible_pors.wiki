@@ -16,14 +16,20 @@ As an example we use here the new environment name `testing`:
 1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
    * > sed -i 's/development/**testing**/g' /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
 1. Copy a current template to a new one while matching the new environment name. In this case to "ae_deploy_apps_**testing**.yml.j2":
-   * > cp roles/common/templates/ae_deploy_apps_development.yml.j2 /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
+   * > cp /opt/pors/roles/common/templates/ae_deploy_apps_development.yml.j2 /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
 1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
    * > sed -i 's/list_development/list_**testing**/g' /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
-1. initialize the inventory (here `testing`):
-   * > cp -a inventories/development inventories/**testing**
-1. change environment variables to the new environment name (here `testing`):
-   * > sed
+1. initialize the inventory from the shipped `staging` or from your already set `/opt/pors_data/inventories` (here we copy from the shipped `EXAMPLES../staging` to `testing`):
+   * > cp -a /opt/pors/EXAMPLES/inventories/staging /opt/pors_data/inventories/**testing**
+1. change environment variables to the new environment name (here from `staging` to `testing`):
+   * to be sure not missing anything you can parse through all files like that:<br/> 
+     > grep -r **staging** /opt/pors_data/inventories/**testing**/
+   * when using a static hosts file:
+     > sed -i 's/^target_env=.*/target_env=**testing**/g' /opt/pors_data/inventories/**testing**/hosts
+   * when using dynamic hosts file:
+     > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/hosts_dynamic*
 
+;s/staging:/testing:/g' /opt/pors_data/inventories/testing/group_vars/all/outputs.conf.yml
 Every _inventories_ sub-directory will be detected by PORS on start and then can be used to separate on every level you need.
 
 ## Roles / Playbooks / Plugins
