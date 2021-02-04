@@ -13,7 +13,7 @@ As an example we use here the new environment name `testing`:
    * > cp /opt/pors/filter_plugins/linked_apps_development.py /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
    * _Ensure you copy it to the **/opt/pors_data/custom/filter_plugins** directory! Never change something in `/opt/pors`_
 1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
-   * > sed -i 's/list_development/list_**testing**/g' /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
+   * > sed -i 's/development/**testing**/g' /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
 1. Copy a current template to a new one while matching the new environment name. In this case to "ae_deploy_apps_**testing**.yml.j2":
    * > cp roles/common/templates/ae_deploy_apps_development.yml.j2 /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
 1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
