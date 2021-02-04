@@ -50,6 +50,7 @@ and change
 
 - `roles_path` if using a custom `/roles` path.
 - `callback_plugins` if using a custom PORS installation directory
+- ...
 
 Hint: the _playbooks_ dir must not be specified anywhere as you would call your own playbooks with the full path anyways. This might change in the future so better keep the above path naming to avoid future issues.
 
