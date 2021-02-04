@@ -1,6 +1,10 @@
 # About
 
-PORS can be used as an ultimate all-in-one app deployment system. No need to login to your deployer, masternode, deploymentserver, single instances anymore! Just use PORS to push the apps to the right places. All that without interfering with the splunk deployment mechanism! You can use PORS one day and the other doing it manually as well! Everything is compatible between.
+PORS can be used as an ultimate all-in-one app deployment system. 
+
+**No need to login to your deployer, masternode, deploymentserver, single instances anymore!** Just use PORS to push the apps to the right places. 
+
+All that **without interfering with the splunk deployment mechanism**! You can use PORS one day and the other doing it manually as well! **Everything is compatible between**.
 
 ## Apps as a compressed file
 
