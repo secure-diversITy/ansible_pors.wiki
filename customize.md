@@ -42,11 +42,11 @@ The default paths for any custom stuff are:
 
 **There is no need to do anything when you stick with these paths!**
 
-If you want to user **other** paths you have to modify the PORS ansible.cfg here:
+If you want to user **other** paths you have to copy the default PORS ansible.cfg to your home dir:
 
-`{pors_install_dir}/ansible.cfg` (i.e. usually: `/opt/pors/ansible.cfg`)
+`cp /opt/pors/ansible.cfg ~/ansible.cfg`
 
-and change 
+and add accordingly:
 
 - `roles_path` if using a custom `/roles` path.
 - `callback_plugins` if using a custom PORS installation directory
