@@ -32,6 +32,7 @@ As an example we use here the new environment name `testing`:
      - outputs.conf.yml
      - vm_deploy.yml
 1. recommended: add the new environment to `/etc/profile.d/pors.sh` with a new alias name (e.g. `pors-testing`)
+1. optional: you might want to copy existing apps from `/opt/pors_repo/<environment>/apps` to `/opt/pors_repo/testing/`
 
 Every _inventories_ sub-directory will be detected by PORS on start and then can be used to separate on every level you need.
 
