@@ -33,17 +33,10 @@ Then adjust `target_env = production` with either staging/development accordingl
 /opt/pors_data/inventories/[staging|development]/hosts*
 ~~~
 
-It is not recommended to change the default `target_env` names production,staging,development (it will break things).
+It is not recommended to change the default `target_env` names production,staging,development (it will break things).<br/>
+BUT: you are free **to add complete other ones** of course!<br/>
+For this checkout: [Customize](Customize)
 
-you can extend that list if needed though:
-
-1. `cp filter_plugins/linked_apps_development.py filter_plugins/linked_apps_YOUR-NEW-ENV-NAME.py`
-1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
-1. `cp roles/common/templates/ae_deploy_apps_development.yml.j2 roles/common/templates/ae_deploy_apps_YOUR-NEW-ENV-NAME.yml.j2`
-1. replace all occurrences of "list_development" with "list_YOUR-NEW-ENV-NAME"
-1. `cp -a inventories/development inventories/YOUR-NEW-ENV-NAME`
-
-Every _inventories_ sub-directory will be detected by PORS on start.
 
 ### inventories/[environment]/
 #### hosts | hosts_dynamic.gcp.yml | hosts_dynamic.proxmox.yml | hosts_dynamic.vmware.yml
