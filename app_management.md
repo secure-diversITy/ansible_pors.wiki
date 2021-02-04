@@ -6,7 +6,9 @@ PORS can be used as an ultimate all-in-one app deployment system.
 
 All that **without interfering with the splunk deployment mechanism**! You can use PORS one day and the other doing it manually as well! **Everything is compatible between**.
 
-## Apps as a compressed file
+## Manage your app(s)
+
+### ... as a compressed pre-packaged file
 
 When using 3rd party packages or you simply do not want to use a git repo (why??) then PORS is able to manage these as well.<br/>
 Most common example is when you download an app from [apps.splunk.com](https://apps.splunk.com) and do not want to store that in your git.
@@ -20,10 +22,25 @@ Just put the app here and PORS will detect it. Note: Keep it in its packaged for
 
 PORS supports these file extensions: `.tar | .tgz | .spl`
 
-## Apps stored in Gitlab
+### ... stored in Gitlab
 
 (doc follow asap)
 
-## Apps stored in Github (WIP)
+### ... stored in Github (WIP)
 
 WIP - unfinished
+
+## Link app(s)
+
+1. start PORS
+1. select "Link-app"
+1. choose the target
+1. choose the method (local,gitlab,github)
+1. choose the app(s)
+
+
+## (Re-)Deploy app(s)
+
+1. start PORS
+1. select "Deploy-apps"
+1. decide if you want to deploy `ALL` apps linked to a target group or select `Choose` if you want to deploy specific app(s) only
