@@ -20,7 +20,7 @@
 ### Maintenance tasks in PORS
 
 * [Upgrade splunk](upgrade_splunk)
-* [App deploy/remove](app_management)
+* [App Management](app_management)
 * [Manage system/local anywhere](system_local_mgm)
 
 ### Advanced
