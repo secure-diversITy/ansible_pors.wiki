@@ -1,8 +1,35 @@
-## Extending / Customizing PORS
+# Extending / Customizing PORS
 
+## Custom inventory names / environments
+
+PORS comes with 3 static names for managing your environments: production|staging|development. If that does not fit your naming schemes simply add new environment names!
+
+First of all you need to define an environment name. Avoid dashes within, Ansible don't like that ;) <br/>
+As an example we use here the new environment name `testing`:
+
+1. First create the custom filter plugins directory:
+`mkdir /opt/pors_data/custom/filter_plugins`
+1. Next is to copy a current plugin file to a new one while matching the new environment name. In this case to "linked_apps_**testing**.py":
+   * > cp /opt/pors/filter_plugins/linked_apps_development.py /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
+   * _Ensure you copy it to the **/opt/pors_data/custom/filter_plugins** directory! Never change something in `/opt/pors`_
+1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
+   * > sed -i 's/list_development/list_**testing**/g' /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
+1. Copy a current template to a new one while matching the new environment name. In this case to "ae_deploy_apps_**testing**.yml.j2":
+   * > cp roles/common/templates/ae_deploy_apps_development.yml.j2 /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
+1. Now replace all occurrences of the copied environment with the new one (here change to: `testing`):
+   * > sed -i 's/list_development/list_**testing**/g' /opt/pors_data/custom/roles/common/templates/ae_deploy_apps_**testing**.yml.j2
+1. initialize the inventory (here `testing`):
+   * > cp -a inventories/development inventories/**testing**
+1. change environment variables to the new environment name (here `testing`):
+   * > sed
+
+Every _inventories_ sub-directory will be detected by PORS on start and then can be used to separate on every level you need.
+
+## Roles / Playbooks / Plugins
+ 
 PORS comes with a whole bunch of roles and playbooks but sometimes that is not enough - or the way how PORS handles things does not met your requirements.
 
-For this it is highly recommended to NOT change the main PORS installation directory (usually `/opt/pors`) but instead make use of custom roles and playbooks folders.
+For this it is highly recommended to NOT do any changes within the main PORS installation directory (usually `/opt/pors`) but instead make use of custom roles and playbooks folders.
 
 The default paths for your custom roles and playbooks:
 
