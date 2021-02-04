@@ -31,6 +31,7 @@ As an example we use here the new environment name `testing`:
    * other files you might want to look at within `/opt/pors_data/inventories/`**testing**`/group_vars/all/`
      - outputs.conf.yml
      - vm_deploy.yml
+1. recommended: add the new environment to `/etc/profile.d/pors.sh` with a new alias name (e.g. `pors-testing`)
 
 Every _inventories_ sub-directory will be detected by PORS on start and then can be used to separate on every level you need.
 
