@@ -27,9 +27,11 @@ As an example we use here the new environment name `testing`:
    * when using a static hosts file:
      > sed -i 's/^target_env=.*/target_env=**testing**/g' /opt/pors_data/inventories/**testing**/hosts
    * when using dynamic hosts file:
-     > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/hosts_dynamic*
+     > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/hosts_dynamic\*
+   * other files you might want to look at within `inventories/testing/group_vars/all/`
+    - outputs.conf.yml
+    - vm_deploy.yml
 
-;s/staging:/testing:/g' /opt/pors_data/inventories/testing/group_vars/all/outputs.conf.yml
 Every _inventories_ sub-directory will be detected by PORS on start and then can be used to separate on every level you need.
 
 ## Roles / Playbooks / Plugins
