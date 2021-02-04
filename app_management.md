@@ -14,7 +14,7 @@ Repo directories (on your PORS server):
 
 Just put the app here and PORS will detect it. Note: Keep it in its packaged format!
 
-PORS supports these extensions: `.tar | .tgz | .spl`
+PORS supports these file extensions: `.tar | .tgz | .spl`
 
 ## Apps stored in Gitlab
 
