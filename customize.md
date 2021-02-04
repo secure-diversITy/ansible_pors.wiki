@@ -7,8 +7,9 @@ PORS comes with 3 static names for managing your environments: production|stagin
 First of all you need to define an environment name. Avoid dashes within, Ansible don't like that ;) <br/>
 As an example we use here the new environment name `testing`:
 
-1. First create the custom filter plugins directory:
-`mkdir /opt/pors_data/custom/filter_plugins`
+1. First create the needed custom directories:
+   * `mkdir /opt/pors_data/custom/filter_plugins`
+   * `mkdir -p /opt/pors_data/custom/roles/common/templates/`
 1. Next is to copy a current plugin file to a new one while matching the new environment name. In this case to "linked_apps_**testing**.py":
    * > cp /opt/pors/filter_plugins/linked_apps_development.py /opt/pors_data/custom/filter_plugins/linked_apps_**testing**.py
    * _Ensure you copy it to the **/opt/pors_data/custom/filter_plugins** directory! Never change something in `/opt/pors`_
