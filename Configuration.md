@@ -34,8 +34,7 @@ Then adjust `target_env = production` with either staging/development accordingl
 ~~~
 
 It is not recommended to change the default `target_env` names production,staging,development (it will break things).<br/>
-BUT: you are free **to add complete other ones** of course!<br/>
-For this checkout: [Customize](Customize)
+BUT: you are free **to add complete other ones** of course! For this checkout: [Customize](Customize)
 
 
 ### inventories/[environment]/
