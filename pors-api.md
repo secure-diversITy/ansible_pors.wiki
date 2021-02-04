@@ -6,7 +6,7 @@ Anything else is under WIP so should be used with care.
 
 ### Features
 
-The following is a snapshot of the current features - better use ./pors --help to see the most current:
+The following is a snapshot of the current features - better use `./pors --help` to see the most current:
 
 ~~~
     Batch / API mode: !!!WORK-IN-PROGRESS!!!
