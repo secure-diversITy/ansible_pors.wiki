@@ -15,7 +15,12 @@ If you want to user **other** paths you have to modify the PORS ansible.cfg here
 
 `{pors_install_dir}/ansible.cfg` (i.e. usually: `/opt/pors/ansible.cfg`)
 
-and change `roles_path` within to your own ".../roles" path.<br>Hint: the _playbooks_ dir must not be specified anywhere as you would call your own playbooks with the full path anyways. This might change in the future so better keep the above path naming to avoid future issues.
+and change 
+
+- `roles_path` if using a custom `/roles` path.
+- `callback_plugins` if using a custom PORS installation directory
+
+Hint: the _playbooks_ dir must not be specified anywhere as you would call your own playbooks with the full path anyways. This might change in the future so better keep the above path naming to avoid future issues.
 
 Now you can place your custom roles and playbooks without interfering with the main PORS installation directory (so upgrading PORS will not break your customizations).
 
