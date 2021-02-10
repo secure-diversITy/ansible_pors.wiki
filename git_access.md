@@ -31,4 +31,4 @@ You have to construct the correct string as defined on https://api.github.com . 
 1. It needs read-only access for the above github organization, i.e. where all your apps are stored
 1. store this token in your vault as: `vault_git_ro_token` <br/>
 (`ansible-vault edit /opt/pors_data/inventories/<environment>/group_vars/all/vault.yml --ask-vault-pass`)
-1. tbc
+1. start PORS, choose -> `Link-app` -> choose `github` -> enjoy :)
