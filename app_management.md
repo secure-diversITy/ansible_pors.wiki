@@ -22,13 +22,9 @@ Just put the app here and PORS will detect it. Note: Keep it in its packaged for
 
 PORS supports these file extensions: `.tar | .tgz | .spl`
 
-### ... stored in Gitlab
+### ... stored in git (highly recommended!)
 
-(doc follow asap)
-
-### ... stored in Github (WIP)
-
-WIP - unfinished
+see [GIT](git_access)
 
 ## Link app(s)
 
