@@ -15,7 +15,7 @@ Example: https://github.com/secure-diversITy/splunkapp_sd_dell_perc
 
 
 
-## Gitlab
+## Gitlab (self-hosted or gitlab.com)
 
 _doc in progress_
 
