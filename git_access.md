@@ -9,6 +9,7 @@ PORS expects the following repository structuring:
 1. One repo per app (i.e. not 1 repo with all apps within)
 1. repo name = app name
 1. no app-name sub dir within the repo (just the content of the app)
+1. all apps are located in 1 github "organisation" (1 per PORS environment)
 
 Example: https://github.com/secure-diversITy/splunkapp_sd_dell_perc
 
@@ -24,6 +25,6 @@ _doc in progress_
 1. It needs read-only access only for all orgs, repos where you apps are stored
 1. store this token in your vault as: `vault_git_ro_token` <br/>
 (`ansible-vault edit /opt/pors_data/inventories/<environment>/group_vars/all/vault.yml --ask-vault-pass`)
-1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to either `api.github.com` or to your internal server's FQDN
+1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the full URL of the apps github organisation.<br/>Example: `https://github.com/secure-diversITy`<br/>(of course it will work with an user URL instead, too but that would be uncommon in companies)
 1. set `git_server_type` to `github`
 1. tbc
