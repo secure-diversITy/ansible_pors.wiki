@@ -4,6 +4,7 @@
 
 1. [Installation](Installation)
 1. [Configuration](Configuration)
+   * [GIT](git_access)
 1. Cloud setup:
    * [VMware vSphere](vsphere)
    * [Proxmox VE](proxmox)
