@@ -23,6 +23,6 @@ _doc in progress_
 1. create your access token: https://github.com/settings/tokens (Personal access token)
 1. It needs read-only access only for all orgs, repos where you apps are stored
 1. store this token in your vault as user `vault_git_ro_token`
-1. set `git_server` within `inventories/<environment>/group_vars/all/git.yml` to either `github.com` or your internal server's FQDN
+1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to either `github.com` or your internal server's FQDN
 1. set `git_server_type` to github
 1. tbc
