@@ -21,14 +21,13 @@ _doc in progress_
 
 ## Github (self-hosted or github.com)
 
+1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the API URL of the apps github organisation.<br/>Example: `https://api.github.com/orgs/secure-diversITy`<br/>(of course it will work with an user URL instead, too but that would be uncommon in companies)<br/>
+You have to construct the correct string as defined on https://api.github.com . Usually that means:<br/>
+   * **Organization** (recommended): `https://api.github.com/orgs/{org}`<br/>(replace `{org}` with the organization name as in the example above)
+   * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the actual username)
+1. set `git_server_type` to `github`
 1. create your access token: https://github.com/settings/tokens (Personal access token)
 1. It needs read-only access only for all orgs, repos where you apps are stored
 1. store this token in your vault as: `vault_git_ro_token` <br/>
 (`ansible-vault edit /opt/pors_data/inventories/<environment>/group_vars/all/vault.yml --ask-vault-pass`)
-1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the API URL of the apps github organisation.<br/>Example: `https://api.github.com/orgs/secure-diversITy`<br/>(of course it will work with an user URL instead, too but that would be uncommon in companies)<br/>
-You have to construct the correct string as defined on https://api.github.com . Usually that means:<br/>
-   * **Organization** (recommended): `https://api.github.com/orgs/{org}`<br/>(replace `{org}` with the organization name as in the example above)
-   * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the username)
-
-1. set `git_server_type` to `github`
 1. tbc
