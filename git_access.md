@@ -19,7 +19,7 @@ Example: https://github.com/secure-diversITy/splunkapp_sd_dell_perc
 
 _doc in progress_
 
-## Github
+## Github (self-hosted or github.com)
 
 1. create your access token: https://github.com/settings/tokens (Personal access token)
 1. It needs read-only access only for all orgs, repos where you apps are stored
