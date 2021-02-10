@@ -24,7 +24,7 @@ PORS supports these file extensions: `.tar | .tgz | .spl`
 
 ### ... stored in git (highly recommended!)
 
-see [GIT](git_access)
+For the git setup see: [GIT](git_access)
 
 ## Link app(s)
 
