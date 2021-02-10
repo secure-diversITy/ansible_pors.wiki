@@ -27,7 +27,7 @@ You have to construct the correct string as defined on https://api.github.com . 
    * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the actual username)
 1. set `git_server_type` to `github`
 1. create your access token: https://github.com/settings/tokens (Personal access token)
-1. It needs read-only access only for all orgs, repos where you apps are stored
+1. It needs read-only access for the above github organization, i.e. where all your apps are stored
 1. store this token in your vault as: `vault_git_ro_token` <br/>
 (`ansible-vault edit /opt/pors_data/inventories/<environment>/group_vars/all/vault.yml --ask-vault-pass`)
 1. tbc
