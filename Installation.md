@@ -55,7 +55,7 @@ The following is needed to be installed on your PORS server:
 - `python2-jmespath` if you plan to connect to a github server
 - `dialog`
 - `python` >= v2.7
-- `python` >= v3.x (Proxmox VE, but as v3 is the future more and more things will depend on it)
+- `python` >= v3.x (required for: Google CP, Proxmox VE, but as v3 is the future more and more things will depend on it)
 - `openssh` (client +server)
 - several standard GNU linux tools like: `grep`, `sed`, `tar`, `cat`
 - python bindings for selinux*: `libselinux-python + libselinux-python3` (RHEL) | `python3-selinux` (SuSE)
