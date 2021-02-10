@@ -26,6 +26,7 @@ You have to construct the correct string as defined on https://api.github.com . 
    * **Organization** (recommended): `https://api.github.com/orgs/{org}`<br/>(replace `{org}` with the organization name as in the example above)
    * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the actual username)
 1. set `git_server_type` to `github`
+1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)
 1. create your access token: https://github.com/settings/tokens (Personal access token)
 1. It needs read-only access for the above github organization, i.e. where all your apps are stored
 1. store this token in your vault as: `vault_git_ro_token` <br/>
