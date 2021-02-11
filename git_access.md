@@ -17,7 +17,12 @@ Example: https://github.com/secure-diversITy/splunkapp_sd_dell_perc
 
 ## Gitlab (self-hosted or gitlab.com)
 
-_doc in progress_
+**_doc in progress_**
+
+1. create a gitlab user account for PORS (e.g. `ansible_pors`)
+1. create a **personal access token** for that PORS user: https://gitlab.com/-/profile/personal_access_tokens
+   * read-only access for the API is sufficient (Scopes: `read_api`, `read_repository`)
+   * this user token must have access to all your app repos, projects, groups
 
 ## Github (self-hosted or github.com)
 
