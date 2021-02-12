@@ -23,7 +23,7 @@ Gitlab example: https://gitlab.com/LineageOS/android/android_system_core<br/>
 
 1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the API URL of the gitlab server.<br/>Example: `https://gitlab.com/api`<br/>
 1. set `git_server_type` to `gitlab`
-1. set `gitlab_groupname`. PORS expects all repos (aka "projects") within a single "group". If the group name contains spaces or other special characters or when being a subgroup the group name must be URL-encoded.
+1. set `gitlab_groupname`. PORS expects all repos (aka "projects") within a single "group". If the group name contains spaces or other special characters or when being a subgroup the group name must be URL-encoded (see [example above](git_access#common-pre-requirements)).
 1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` here the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
 1. create a gitlab user account for PORS (e.g. `ansible_pors`)
 1. create a **personal access token** for that PORS user: https://gitlab.com/-/profile/personal_access_tokens
