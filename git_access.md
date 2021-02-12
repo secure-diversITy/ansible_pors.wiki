@@ -24,7 +24,7 @@ Gitlab example: https://gitlab.com/LineageOS/android/android_system_core<br/>
 1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the API URL of the gitlab server.<br/>Example: `https://gitlab.com/api`<br/>
 1. set `git_server_type` to `gitlab`
 1. set `gitlab_groupname`. PORS expects all repos (aka "projects") within a single "group". If the group name contains spaces or other special characters or when being a subgroup the group name must be URL-encoded (see [example above](git_access#common-pre-requirements)).
-1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` here the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
+1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` instead the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that gitlab group.
 1. create a gitlab user account for PORS (e.g. `ansible_pors`)
 1. create a **personal access token** for that PORS user: https://gitlab.com/-/profile/personal_access_tokens
    * read-only access for the API is sufficient (Scopes: `read_api`, `read_repository`)
@@ -40,7 +40,7 @@ You have to construct the correct string as defined on https://api.github.com . 
    * **Organization** (recommended): `https://api.github.com/orgs/{org}`<br/>(replace `{org}` with the organization name as in the example above)
    * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the actual username)
 1. set `git_server_type` to `github`
-1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` here the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
+1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
 1. create a github user account for PORS (e.g. `ansible_pors`)
 1. create a **personal access token** for that PORS user: https://github.com/settings/tokens
    * read-only access for the API is sufficient - unfortunately github [has no read-only scope](https://docs.github.com/en/developers/apps/scopes-for-oauth-apps) to access all repos so you have to select read/write (Scopes: `repos`)
