@@ -4,7 +4,7 @@ The upcoming PORS version 4.0 is **a real big change - everywhere**.<br/>Not jus
 
 Here you can find the current progress and what has been tested / verified in the current `develop` branch of PORS:
 
-|Function|Completeness|Missing/untested|
+|Function/Task|Completeness|Missing/untested|
 |:---|:---|:---|
 |Link-app|100%||
 |Deploy-apps|100%||
@@ -23,3 +23,5 @@ Here you can find the current progress and what has been tested / verified in th
 |Install (cribl)|0%|untested|
 |Configure|100%||
 |Cluster||unfinished|
+|----|-----||
+|Ansible v2 compatibility|90%||
