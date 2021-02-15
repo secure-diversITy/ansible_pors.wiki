@@ -44,16 +44,16 @@ Your ansible inventory(ies) holding all groups and hosts for that environment.
 
 There are several options to set your inventory up:
 
-- **Classic static:**
+- **Static hosts:**
   - `cp EXAMPLES/inventories/production/hosts.example-static /opt/pors_data/inventories/[environment]/hosts`
-- **Dynamic (vSphere, Proxmox, Google CP):** 
+- **Dynamic hosts (vSphere, Proxmox, Google CP):** 
    * [VMware vSphere](vsphere)
    * [Proxmox VE](proxmox)
    * [Google (GCP)](googlecp)
 
 Important: 
 
-1. The stanza names (classic) and/or "groups" names (GCP) should not be changed as they are used in several places by ansible later
+1. The stanza names (static hosts) and/or "groups" names (PVE, GCP,..) should not be changed as they are used in several places by ansible later
 1. The hosts file HAS TO be set `target_env` properly in order to work properly
 
 ### inventories/[environment]/group_vars/all/
