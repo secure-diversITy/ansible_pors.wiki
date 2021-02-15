@@ -2,7 +2,7 @@
 
 The upcoming PORS version 4.0 is **a real big change - everywhere**.<br/>Not just the whole re-branding but everything within PORS has been re-structured, re-based and optimized. A bunch of new features have been added, too and so everything must be tested from scratch, of course.
 
-Here you can find the current progress and what has been tested / verified in the current stable branch of PORS:
+Here you can find the current progress and what has been tested / verified in the current `develop` branch of PORS:
 
 |Function|Completeness|Missing/untested|
 |:---|:---|:---|
