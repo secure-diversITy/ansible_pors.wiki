@@ -17,9 +17,9 @@ For the rest checkout the following table:
 ||Minimum|up to 20 systems|More then 20 systems|
 |:--|:--|:--|:--|
 |**CPU***|1|4|8|
-|**RAM**|768 MB|2 GB|4 GB|
+|**RAM***|768 MB|2 GB|4 GB|
 |**Network***|100Mbps|1Gbps|>1Gbps|
-|**Disk**|2 * 20GB|2 * 20GB|2 * 20GB|
+|**Disk***|2 x 20GB|2 x 20GB|2 x 20GB|
 
 _*CPU:_<br/>_CPU power is mainly needed when it comes to multi-tasks actions like for example installing or upgrading splunk. So it depends on your usage, of course. Let's say you want to setup just one environment but then only adding a new system from time to time the minimum settings is likely enough. If you re-deploy every week 10 new systems or re-create new environments then you can save time by using more CPU cores._
 
@@ -27,7 +27,7 @@ _*RAM:_<br/> The actual minimum depends on your OS choice and if you run any oth
 
 _*Network:_<br/>_your network speed can be a (first) bottleneck when it comes to do heavy tasks like installing/upgrading splunk/cribl: so the recommendation is here "as fast as possible" :)_
 
-
+_*Disk:_<br/>_See next topic_
 
 #### Disks/Partitions
 
