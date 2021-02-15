@@ -10,19 +10,24 @@ The following is the recommended setup for your PORS server:
 
 ## Hardware / System
 
-#### OS
+PORS can run on any modern Linux OS you like (tested on **RHEL, CentOS, SuSE**).
 
-- any modern OS you like (tested on RHEL, CentOS, SuSE)
+For the rest checkout the following table:
 
-#### CPU
+||Minimum|up to 20 systems|More then 20 systems|
+|:--|:--|:--|:--|
+|**CPU***|1|4|8|
+|**RAM**|768 MB|2 GB|4 GB|
+|**Network***|100Mbps|1Gbps|>1Gbps|
+|**Disk**|2 * 20GB|2 * 20GB|2 * 20GB|
 
-- 1 core (minimum)
-- 2 cores (recommended)
+_*CPU:_<br/>_CPU power is mainly needed when it comes to multi-tasks actions like for example installing or upgrading splunk. So it depends on your usage, of course. Let's say you want to setup just one environment but then only adding a new system from time to time the minimum settings is likely enough. If you re-deploy every week 10 new systems or re-create new environments then you can save time by using more CPU cores._
 
-#### RAM
+_*RAM:_<br/> The actual minimum depends on your OS choice and if you run any other applications (not recommended) ont the same machine
 
-- 786 MB (minimum - depends on your OS choice)
-- 2 GB (recommended)
+_*Network:_<br/>_your network speed can be a (first) bottleneck when it comes to do heavy tasks like installing/upgrading splunk/cribl: so the recommendation is here "as fast as possible" :)_
+
+
 
 #### Disks/Partitions
 
@@ -40,7 +45,6 @@ mkdir -p /opt/pors_data /opt/pors_repo /opt/pors
 - `/opt/pors`: installation directory of PORS itself
 - `/opt/pors_repo`: local PORS repository: 3rd party apps, installation packages, ..
 - `/opt/pors_data`: user inventories & files, will be pushed to your own git repository
-
 
 ## Software
 
