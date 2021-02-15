@@ -14,7 +14,7 @@ Here you can find the current progress and what has been tested / verified in th
 |Edit-SYSC||untested|
 |Deploy-SYSC||untested|
 |----|----||
-|shelper|25%|reload-all,DS-reload,MN-apply-cb,custom-reload|
+|shelper|50%|DS-reload,MN-apply-cb,custom-reload|
 |splunkd|90%|restart-web,custom|
 |----|----||
 |Upgrade|60%|Guided-Upgrade,Uprade-System|
