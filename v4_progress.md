@@ -17,7 +17,7 @@ Here you can find the current progress and what has been tested / verified in th
 |shelper|100%||
 |splunkd|90%|custom|
 |----|----||
-|Upgrade|60%|Guided-Upgrade,Uprade-System|
+|Upgrade|90%|Guided-Upgrade|
 |VM-Management|80%|vSphere,add/format disk menus (likely go deprecated anyways)|
 |Install (splunk)|100%||
 |Install (cribl)||untested|
