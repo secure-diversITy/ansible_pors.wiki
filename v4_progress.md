@@ -11,8 +11,8 @@ Here you can find the current progress and what has been tested / verified in th
 |Remove-app|100%||
 |Show-apps|100%||
 |----|----||
-|Edit-SYSC||untested|
-|Deploy-SYSC||untested|
+|Edit-SYSC|0%|untested|
+|Deploy-SYSC|0%|untested|
 |----|----||
 |shelper|100%||
 |splunkd|90%|custom|
@@ -20,6 +20,6 @@ Here you can find the current progress and what has been tested / verified in th
 |Upgrade|90%|Guided-Upgrade|
 |VM-Management|80%|vSphere,add/format disk menus (likely go deprecated anyways)|
 |Install (splunk)|100%||
-|Install (cribl)||untested|
+|Install (cribl)|0%|untested|
 |Configure|100%||
-|Cluster||untested|
+|Cluster||unfinished|
