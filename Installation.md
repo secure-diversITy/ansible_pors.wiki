@@ -56,7 +56,7 @@ The following is needed to be installed on your PORS server:
 - `vim`
 - `git` (client)
 - `ansible` (min = 2.8, max = 2.9)
-- `python2-jmespath` if you plan to connect to a github server
+- `python2-jmespath` if you plan to connect to a git server (gitlab,github)
 - `dialog`
 - `python` >= v2.7
 - `python` >= v3.x (required for: Google CP, Proxmox VE, but as v3 is the future more and more things will depend on it)
