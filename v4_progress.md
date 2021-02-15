@@ -15,7 +15,7 @@ Here you can find the current progress and what has been tested / verified in th
 |Deploy-SYSC||untested|
 |----|----||
 |shelper|100%||
-|splunkd|90%|restart-web,custom|
+|splunkd|90%|custom|
 |----|----||
 |Upgrade|60%|Guided-Upgrade,Uprade-System|
 |VM-Management|80%|vSphere,add/format disk menus (likely go deprecated anyways)|
