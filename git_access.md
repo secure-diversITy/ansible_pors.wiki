@@ -36,9 +36,9 @@ Gitlab example: https://gitlab.com/LineageOS/android/android_system_core<br/>
 ## Github (self-hosted or github.com)
 
 1. set `git_server` within `/opt/pors_data/inventories/<environment>/group_vars/all/git.yml` to the API URL of the apps github organisation.<br/>Example: `https://api.github.com/orgs/secure-diversITy`<br/>(of course it will work with an user URL instead, too but that would be uncommon in companies)<br/>
-You have to construct the correct string as defined on https://api.github.com . Usually that means:<br/>
-   * **Organization** (recommended): `https://api.github.com/orgs/{org}`<br/>(replace `{org}` with the organization name as in the example above)
-   * **User** (for testing etc): `https://api.github.com/users/{user}`<br/>(replace `{user}` with the actual username)
+You have to construct the correct string as defined on https://api.github.com (github.com hosted). Usually that means:<br/>
+   * **Organization** (recommended):<br/>`https://api.github.com/orgs/{org}` (github.com) or<br/>`https://<your-github-server>/api/v3/orgs/{org}` (self-hosted)<br/>(replace `{org}` with the organization name as in the example above)
+   * **User** (for testing etc):<br/>`https://api.github.com/users/{user}` (github.com)<br/>`https://<your-github-server>/api/v3/users/{user}` (self-hosted)<br/>(replace `{user}` with the actual username)
 1. set `git_server_type` to `github`
 1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
 1. create a github user account for PORS (e.g. `ansible_pors`)
