@@ -42,9 +42,10 @@ You have to construct the correct string as defined on https://api.github.com . 
 1. set `git_server_type` to `github`
 1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
 1. create a github user account for PORS (e.g. `ansible_pors`)
-1. create a **personal access token** for that PORS user: https://github.com/settings/tokens
+1. create a **personal access token** for that PORS user as described [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token)
    * read-only access for the API is sufficient - unfortunately github [has no read-only scope](https://docs.github.com/en/developers/apps/scopes-for-oauth-apps) to access all repos so you have to select read/write (Scopes: `repos`)
    * this user token must have access to all your app repos, projects, groups
+   * when using SAML authentication you also have to follow [this](https://docs.github.com/en/github/authenticating-to-github/authorizing-a-personal-access-token-for-use-with-saml-single-sign-on)
 1. store this token in your vault as: `vault_git_ro_token` <br/>
 (`ansible-vault edit /opt/pors_data/inventories/<environment>/group_vars/all/vault.yml --ask-vault-pass`)
 1. start PORS, choose -> `Link-app` -> choose `github` -> enjoy :)
