@@ -41,6 +41,7 @@ You have to construct the correct string as defined on https://api.github.com (g
    * **User** (for testing etc):<br/>`https://api.github.com/users/{user}` (github.com)<br/>`https://<your-github-server>/api/v3/users/{user}` (self-hosted)<br/>(replace `{user}` with the actual username)
 1. set `git_server_type` to `github`
 1. set `git_access_type` to either `http` or `ssh` (note: `http` includes https repos as well and is recommended)<br/>If you plan to use `ssh` the user defined in `remote_system.local_gituser` must have its public key allowed in all repos of that github organization.
+1. set `git_default_branch_override` only when you do not want to let PORS auto-detect the default branch of your git repo's
 1. create a github user account for PORS (e.g. `ansible_pors`)
 1. create a **personal access token** for that PORS user as described [here](https://docs.github.com/en/github/authenticating-to-github/creating-a-personal-access-token)
    * read-only access for the API is sufficient - unfortunately github [has no read-only scope](https://docs.github.com/en/developers/apps/scopes-for-oauth-apps) to access all repos so you have to select read/write (Scopes: `repos`)
