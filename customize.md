@@ -77,7 +77,8 @@ PORS allows to hook into some of its processes. This is useful if you want to ex
 
 When a system gets deployed by PORS you can add tasks once it has booted and setup. That means PORS will deploy, add disks, format disks, reboots and once booted and before doing anything else you can add your own tasks.
 
-Activation: `/opt/pors_data/inventories/<environment>/group_vars/all/custom_tasks.yml` -> set `system_tasks = True`
+Activation:<br/>
+`/opt/pors_data/inventories/<environment>/group_vars/all/custom_tasks.yml` -> set `system_tasks = True`
 
 From now on PORS will execute `/opt/pors_data/custom/roles/custom_system/tasks/main.yml` which you need to create first of course. It gets included as an ansible role so you do not need to care about hosts, users etc (usually). All jobs here will be executed as user `root` so keep that in mind.
 
@@ -89,7 +90,8 @@ Regardless how a system has been deployed (by PORS or any other) you can use POR
 
 This hook will run after the splunk tar has been unpacked and before doing anything else (i.e. even before starting splunk the first time). The defined splunk user has been added already as well so if needed you can do tasks as that user as well (see next lines).
 
-Activation: `/opt/pors_data/inventories/<environment>/group_vars/all/custom_tasks.yml` -> set `post_install_splunk = True`
+Activation:<br/>
+`/opt/pors_data/inventories/<environment>/group_vars/all/custom_tasks.yml` -> set `post_install_splunk = True`
 
 From now on PORS will execute `/opt/pors_data/custom/roles/custom_post_install_splunk/tasks/main.yml` which you need to create first of course. It gets included as an ansible role so you do not need to care about hosts, users etc (usually). All jobs here will be executed as user `root` so keep that in mind or/and use `become` + `become_user` to change to the splunk user.
 
