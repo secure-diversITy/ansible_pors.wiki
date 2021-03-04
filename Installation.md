@@ -89,6 +89,7 @@ Initialize the PORS variable file (PORSUSER is whatever you chosen as PORS user)
 
 ~~~
 su - $PORSUSER
+mkdir ${HOME}/.pors/
 cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 ~~~
 
