@@ -121,7 +121,7 @@ Edit and install the example sudoers file to be able to run PORS as another user
 
 ## Ansible extensions
 
-PORS uses the some ansible galaxy collections by the community (e.g. pam_limit). Use the following command to install these (mandatory if you plan to install / configure splunk or cribl logstream):
+PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use the following command to install these (mandatory if you plan to install / configure splunk or cribl logstream):
 
 `ansible-galaxy collection install community.general`
 
