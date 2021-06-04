@@ -6,7 +6,7 @@ The main idea and some basic dashboard structures coming from the "_Ansible for 
 
 # Download
 
-* fresh from the sources: TBD
+* fresh from the sources: [here](https://github.com/secure-diversITy/splunkapp_sd_pors/releases/latest)
 * from splunk app base: TBD
 
 # Installation
