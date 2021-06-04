@@ -125,6 +125,10 @@ PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use
 
 `ansible-galaxy collection install community.general`
 
+## PORS app
+
+check the PORS app installation guide here: [PORS Splunk App](pors_app)
+
 ## Configuration
 
 Go on here: [Configuration](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration)
