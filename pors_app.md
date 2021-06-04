@@ -69,4 +69,4 @@ search = index=<your-index-name-here> sourcetype=pors:plays
 
 Alerts tab within the app:
 
-* check if the **alert** matches your needs, adapt if needed and enable the schedule to get alerted when there were any failed plays.
+* check if the **alert** matches your needs, adapt if needed and **enable** it to get alerted when there were any failed plays.
