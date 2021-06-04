@@ -40,4 +40,6 @@ add the following to your `sd_pors/local/inputs.conf`:
 [http://pors]
 disabled = 0
 token = <add-your-token-here>
+index = <your-index-name-here>
 ~~~
+
