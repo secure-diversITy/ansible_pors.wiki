@@ -14,7 +14,7 @@ on your Searchhead only and as you would install any splunk app ;)
 
 Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps:
 
-* add a HTTP Event Collector data input with a sourcetype of _json -> Ensure to enable tokens and disable SSL
+* add a HTTP Event Collector data input with a sourcetype of _json -> Ensure to enable tokens and disable SSL (you can enable SSL but check the note below)
 * Update `/opt/pors/ansible.cfg` and any other with the settings from the Splunk HTTP Event Collector data input as below
 ~~~
 callback_whitelist = splunk
