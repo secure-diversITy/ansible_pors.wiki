@@ -45,3 +45,9 @@ index = <your-index-name-here>
 
 change the **eventtype** of `pors_plays`:
 * replace `index=_internal` with your chosen index name
+
+either do that in the web UI of splunk or add this to your `sd_pors/local/eventtypes.conf`:
+~~~
+[pors_plays]
+search = index=<your-index-name-here> sourcetype=pors:plays
+~~~
