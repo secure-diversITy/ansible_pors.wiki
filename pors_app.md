@@ -6,15 +6,22 @@ It is based on the "_Ansible for Splunk_" app made by Deloitte and available her
 
 # Installation
 
-on your Searchhead only and as you would install any splunk app ;)
+on your SearchHead only and as you would install any splunk app ;)
 
 # Configuration
 
-## Input
+## On a splunk HEC server
 
 Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps:
 
 * add a HTTP Event Collector data input with a sourcetype of _json -> Ensure to enable tokens and disable SSL (you can enable SSL but check the note below)
+
+**Note:**
+ 
+There is currently no way to ignore invalid SSL certificates when using HTTPS on the Splunk HTTP Event Collector. Valid SSL certificates work fine here though.
+
+## On your PORS server
+
 * Update `/opt/pors/ansible.cfg` and any other with the settings from the Splunk HTTP Event Collector data input as below
 ~~~
 callback_whitelist = splunk
@@ -24,6 +31,13 @@ url = http://mysplunkinstance.example.com:8088/services/collector/event
 authtoken = <add-your-token-here>
 ~~~
 
-**Note:**
- 
-There is currently no way to ignore invalid SSL certificates when using HTTPS on the Splunk HTTP Event Collector. Valid SSL certificates work fine here though.
+
+## On your SearchHead
+
+add the following to your `sd_pors/local/inputs.conf`:
+
+~~~
+[http://pors]
+disabled = 0
+token = <add-your-token-here>
+~~~
