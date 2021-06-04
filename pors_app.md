@@ -6,7 +6,14 @@ The main idea and some basic dashboard structures coming from the "_Ansible for 
 
 # Installation
 
-on your SearchHead only and as you would install any splunk app ;)
+on
+
+* SearchHead (or cluster)
+* your HEC server (which can be the same then the SH of course)
+
+how
+
+* and as you would install any splunk app ;)
 
 # Configuration
 
@@ -15,6 +22,17 @@ on your SearchHead only and as you would install any splunk app ;)
 Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps:
 
 * add a HTTP Event Collector data input with a sourcetype of _json -> Ensure to enable tokens and disable SSL (you can enable SSL but check the note below)
+
+or using a conf file:
+
+add the following to your `sd_pors/local/inputs.conf`:
+
+~~~
+[http://pors]
+disabled = 0
+token = <add-your-token-here>
+index = <your-index-name-here>
+~~~
 
 **Note:**
  
@@ -34,16 +52,8 @@ authtoken = <add-your-token-here>
 
 ## On your SearchHead
 
-add the following to your `sd_pors/local/inputs.conf`:
-
-~~~
-[http://pors]
-disabled = 0
-token = <add-your-token-here>
-index = <your-index-name-here>
-~~~
-
 change the **eventtype** of `pors_plays`:
+
 * replace `index=_internal` with your chosen index name
 
 either do that in the web UI of splunk or add this to your `sd_pors/local/eventtypes.conf`:
@@ -51,3 +61,7 @@ either do that in the web UI of splunk or add this to your `sd_pors/local/eventt
 [pors_plays]
 search = index=<your-index-name-here> sourcetype=pors:plays
 ~~~
+
+Alerts tab within the app:
+
+* check if the **alert** matches your needs, adapt if needed and enable the schedule to get alerted when there were any failed plays.
