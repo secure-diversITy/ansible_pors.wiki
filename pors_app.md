@@ -43,3 +43,5 @@ token = <add-your-token-here>
 index = <your-index-name-here>
 ~~~
 
+change the **eventtype** of `pors_plays`:
+* replace `index=_internal` with your chosen index name
