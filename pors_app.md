@@ -4,6 +4,11 @@ The PORS Splunk app will show some useful information of any playbook run made b
 
 The main idea and some basic dashboard structures coming from the "_Ansible for Splunk_" app made by Deloitte (available [here](https://splunkbase.splunk.com/app/4023)) but the PORS app is highly optimized and fully adapted to PORS, several bugs fixed, more detailed .. overall there isn't much left from the origin source ;)
 
+# Download
+
+* fresh from the sources: TBD
+* from splunk app base: TBD
+
 # Installation
 
 on
