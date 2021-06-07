@@ -15,12 +15,12 @@ Even though this app has been adapted to work best when using PORS it can be use
 
 on
 
-* SearchHead (or cluster)
-* your HEC server (which can be the same then the SH of course)
+* your SearchHead (or cluster)
+* a HEC server (which can be the same then the SH of course)
 
 how
 
-* and as you would install any splunk app ;)
+* as you would install any splunk app ;)
 
 # Configuration
 
