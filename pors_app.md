@@ -28,7 +28,19 @@ how
 
 Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps:
 
-* add a HTTP Event Collector data input with a sourcetype of _json -> Ensure to enable tokens and disable SSL (you can enable SSL but check the note below)
+* in the Splunk web UI choose **Data inputs** -> **HTTP Event Collector** -> open "HTTP Event Collector" (do not create a new one)
+* click **Global Settings**:
+  * set **All Tokens** -> **enabled**
+  * uncheck **Enable SSL** (you can leave SSL enabled but check the note below)
+* now you are able to enable the PORS collector by pressing **enable**
+* configure the pors collector by pressing **edit**:
+
+   |Option|value|
+   |-|-|
+   |name| `pors` (do not change)|
+   |sourcetype|`_json` (do not change)|
+   |allowed index| `<choose-your-index>`|
+   |default index| `<choose-your-index>`|
 
 or using a conf file:
 
