@@ -56,6 +56,8 @@ index = <your-index-name-here>
 **Note:**
  
 There is currently no way to ignore invalid SSL certificates when using HTTPS on the Splunk HTTP Event Collector. Valid SSL certificates work fine here though.
+If you want to use SSL you have to create a new collector within sd_pors/local/inputs.conf (or when using the web UI ensure the context is set to PORA) with the details provided above.
+
 
 ## On your PORS server
 
