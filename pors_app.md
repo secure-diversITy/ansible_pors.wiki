@@ -74,9 +74,23 @@ There is currently no way to ignore invalid SSL certificates when using HTTPS on
 If you want to use SSL you have to create a new collector within `sd_pors/local/inputs.conf` (or when using the web UI ensure the context is set to PORA) with the details provided above.
 
 
-## On your PORS server
+## On your Ansible server
+
+### when using PORS
 
 * Update `/opt/pors/ansible.cfg` and any other with the settings from the Splunk HTTP Event Collector data input as below
+~~~
+callback_whitelist = splunkpors
+
+[callback_splunkpors]
+url = http://mysplunkinstance.example.com:8088/services/collector/event
+authtoken = <add-your-token-here>
+~~~
+
+### when not using PORS
+
+
+* Update `/etc/ansible/ansible.cfg` and any other with the settings from the Splunk HTTP Event Collector data input as below
 ~~~
 callback_whitelist = splunk
 
