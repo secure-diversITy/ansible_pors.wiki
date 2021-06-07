@@ -26,7 +26,20 @@ how
 
 ## On a splunk HEC server
 
-Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps:
+Any splunk server could act as a HEC (HTTP Event Collector) but as part of your splunk infrastructure strategy you should have specific "Active Input" and/or HEC servers which you should use for the next steps.
+
+### by inputs.conf file (recommended)
+
+add the following to your `sd_pors/local/inputs.conf`:
+
+~~~
+[http://pors]
+disabled = 0
+index = <your-index-name-here>
+indexes = <your-index-name-here>
+~~~
+
+### by the Splunk web UI
 
 * in the Splunk web UI choose **Data inputs** -> **HTTP Event Collector** -> open "HTTP Event Collector" (do not create a new one)
 * click **Global Settings**:
@@ -42,21 +55,15 @@ Any splunk server could act as a HEC (HTTP Event Collector) but as part of your 
    |allowed index| `<choose-your-index>`|
    |default index| `<choose-your-index>`|
 
-or using a conf file:
-
-add the following to your `sd_pors/local/inputs.conf`:
-
-~~~
-[http://pors]
-disabled = 0
-token = <add-your-token-here>
-index = <your-index-name-here>
-~~~
-
 **Note:**
  
 There is currently no way to ignore invalid SSL certificates when using HTTPS on the Splunk HTTP Event Collector. Valid SSL certificates work fine here though.
 If you want to use SSL you have to create a new collector within `sd_pors/local/inputs.conf` (or when using the web UI ensure the context is set to PORA) with the details provided above.
+
+### for both (web | conf) methods
+
+* generate a new token (will be added to the pors collector automatically):
+  * `splunk http-event-collector create pors -uri https://localhost:8089`
 
 
 ## On your PORS server
