@@ -1,8 +1,10 @@
-# PORS Splunk app
+# Playbooks-On-Rails App (PORA)
 
-The PORS Splunk app will show some useful information of any playbook run made by PORS.
+PORA is the companion app for Playbooks-On-Rails for Splunk (PORS). It will show some useful information of any playbook run made by PORS.
 
-The main idea and some basic dashboard structures coming from the "_Ansible for Splunk_" app made by Deloitte (available [here](https://splunkbase.splunk.com/app/4023)) but the PORS app is highly optimized and fully adapted to PORS, several bugs fixed, more detailed .. overall there isn't much left from the origin source ;)
+The main idea and some basic dashboard structures coming from the "_Ansible for Splunk_" app made by Deloitte (available [here](https://splunkbase.splunk.com/app/4023)) but PORA is highly optimized and fully adapted to PORS, several bugs fixed, features added, more detailed .. overall there isn't much left from the origin source ;)
+
+Even though this app has been adapted to work best when using PORS it can be used to visualize any Ansible playbook runs as well.
 
 # Download
 
