@@ -58,13 +58,15 @@ indexes = <your-index-name-here>
   * uncheck **Enable SSL** (you can leave SSL enabled but check the note below)
 * now you are able to enable the PORS collector by pressing **enable**
 * configure the pors collector by pressing **edit**:
-
    |Option|value|
    |-|-|
    |name| `pors` (do not change)|
    |sourcetype|`_json` (do not change)|
    |allowed index| `<choose-your-index>`|
    |default index| `<choose-your-index>`|
+* add this line into `http://pors` stanza within `sd_pors/local/inputs.conf`:
+  * `token = <generated-token-uuid>` (see [above](wiki/pors_app/_edit#generate-a-token-uuid))
+
 
 **Note:**
  
