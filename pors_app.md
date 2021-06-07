@@ -64,7 +64,7 @@ indexes = <your-index-name-here>
    |sourcetype|`_json` (do not change)|
    |allowed index| `<choose-your-index>`|
    |default index| `<choose-your-index>`|
-* add this line beyond the `[http://pors]` stanza within `sd_pors/local/inputs.conf`:
+* add this line below the `[http://pors]` stanza within `sd_pors/local/inputs.conf`:
   * `token = <generated-token-uuid>` (see [above](wiki/pors_app/_edit#generate-a-token-uuid))
 
 
