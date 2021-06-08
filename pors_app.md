@@ -9,6 +9,11 @@ Even though this app has been adapted to work best when using PORS it can be use
 # Download
 
 * fresh from the sources: [here](https://github.com/secure-diversITy/splunkapp_sd_pors/releases/latest)
+  * note: in order to receive updates from splunkbase later it is required to re-package the correct app path:
+    * download & extract the tgz from github
+    * rename the folder `splunkapp_sd_pors` to `sd_pors`
+    * re-package it `tar cvzf sd_pors.tgz sd_pors`
+    * follow the rest of the guide
 * from splunk app base: [here](https://splunkbase.splunk.com/app/5578) **(currently in review so not yet avail!)**
 
 # Installation
