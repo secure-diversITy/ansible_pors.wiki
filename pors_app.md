@@ -93,9 +93,10 @@ cp /opt/pors/ansible.cfg ~/
 callback_whitelist = splunkpors
 
 [callback_splunkpors]
-url = http://mysplunkinstance.example.com:8088/services/collector/event
+url = http://<mysplunkinstance.example.com:8088>/services/collector/event
 authtoken = <add-your-token-here>
 ~~~
+obviously replace `<mysplunkinstance.example.com:8088>` with the real splunk HEC name and port and `<add-your-token-here>` with the token generated.
 
 ### when not using PORS
 
@@ -104,10 +105,10 @@ authtoken = <add-your-token-here>
 callback_whitelist = splunk
 
 [callback_splunk]
-url = http://mysplunkinstance.example.com:8088/services/collector/event
+url = http://<mysplunkinstance.example.com:8088>/services/collector/event
 authtoken = <add-your-token-here>
 ~~~
-
+obviously replace `<mysplunkinstance.example.com:8088>` with the real splunk HEC name and port and `<add-your-token-here>` with the token generated.
 
 ## On your SearchHead
 
