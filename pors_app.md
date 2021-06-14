@@ -81,6 +81,8 @@ If you want to use SSL you have to create a new collector within `sd_pors/local/
 
 ## On your Ansible server
 
+### when using PORS
+
 * Copy `/opt/pors/ansible.cfg` to the PORS home directory
 ~~~
 sudo su - pors
