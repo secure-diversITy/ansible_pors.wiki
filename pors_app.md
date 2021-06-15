@@ -83,13 +83,9 @@ If you want to use SSL you have to create a new collector within `sd_pors/local/
 
 ### when using PORS
 
-* Copy `/opt/pors/ansible.cfg` to the PORS home directory
+* Create a new `ansible.cfg` within the PORS home directory with just the following content:
 ~~~
-sudo su - pors
-cp /opt/pors/ansible.cfg ~/
-~~~
-* then edit the ansible.cfg within the PORS home directory and update it with the settings from the Splunk HTTP Event Collector data input as below:
-~~~
+[defaults]
 callback_whitelist = splunkpors
 
 [callback_splunkpors]
@@ -100,8 +96,9 @@ obviously replace `<mysplunkinstance.example.com:8088>` with the real splunk HEC
 
 ### when not using PORS
 
-* Update `/etc/ansible/ansible.cfg` or the one in your home directory (recommended: copy the global one there and edit it here) from the Splunk HTTP Event Collector data input as below
+* Create a new `ansible.cfg` within your home directory with just the following content (or globally by editing `/etc/ansible/ansible.cfg`):
 ~~~
+[defaults]
 callback_whitelist = splunk
 
 [callback_splunk]
