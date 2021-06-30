@@ -24,14 +24,18 @@ As an example we use here the new environment name `testing`:
    * > cp -a /opt/pors/EXAMPLES/inventories/staging /opt/pors_data/inventories/**testing**
 1. change environment variables to the new environment name (here from `staging` to `testing`):
    * to be sure not missing anything you can parse through all files like that:<br/> 
-     > grep -r **staging** /opt/pors_data/inventories/**testing**/
+     > grep -r **staging** /opt/pors_data/inventories/**testing**/ <br/>
+     ensure you change all occurrences of **staging** with your new environment (here **testing**)
    * when using a static hosts file:
+     > cp /opt/pors_data/inventories/**testing**/hosts.example-static /opt/pors_data/inventories/**testing**/hosts
      > sed -i 's/^target_env=.*/target_env=**testing**/g' /opt/pors_data/inventories/**testing**/hosts
    * when using dynamic hosts file:
-     > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/hosts_dynamic\*
+     > cp /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXXXX.yml.example /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXX.yml
+     > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/`hosts_dynamic\*`
    * other files you might want to look at within `/opt/pors_data/inventories/`**testing**`/group_vars/all/`
-     - outputs.conf.yml
-     - vm_deploy.yml
+     - _outputs.conf.yml_
+     - _vm_deploy.yml_
+1. [Initialize](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#encryption-aka-vault) your vault
 1. recommended: add the new environment to `/etc/profile.d/pors.sh` with a new alias name (e.g. `pors-testing`)
 1. optional: you might want to copy existing apps from `/opt/pors_repo/<environment>/apps` to `/opt/pors_repo/testing/`
 1. optional: you might want to change your [vm_recipes](vm_recipes)
