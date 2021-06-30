@@ -27,10 +27,10 @@ As an example we use here the new environment name `testing`:
      > grep -r **staging** /opt/pors_data/inventories/**testing**/ <br/>
      ensure you change all occurrences of **staging** with your new environment (here **testing**)
    * when using a static hosts file:
-     > cp /opt/pors_data/inventories/**testing**/hosts.example-static /opt/pors_data/inventories/**testing**/hosts
+     > cp /opt/pors_data/inventories/**testing**/hosts.example-static /opt/pors_data/inventories/**testing**/hosts<br/>
      > sed -i 's/^target_env=.*/target_env=**testing**/g' /opt/pors_data/inventories/**testing**/hosts
    * when using dynamic hosts file:
-     > cp /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXXXX.yml.example /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXX.yml
+     > cp /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXXXX.yml.example /opt/pors_data/inventories/**testing**/hosts_dynamic.XXXXX.yml<br/>
      > sed -i 's/target_env: .*/target_env: testing/g' /opt/pors_data/inventories/**testing**/`hosts_dynamic\*`
    * other files you might want to look at within `/opt/pors_data/inventories/`**testing**`/group_vars/all/`
      - _outputs.conf.yml_
