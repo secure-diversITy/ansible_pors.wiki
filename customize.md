@@ -107,7 +107,7 @@ hook_system_playbook:
 Your playbook(s) must be in `/opt/pors_data/custom/playbooks` or a sub directory within (see above for a config example then).
 The playbook must be added in the above ansible list format in order to make it work (even when just adding 1 playbook).
 
-From now on PORS will execute the defined playbooks just as you would do manually so ensure they are properly set and configured
+From now on PORS will execute the defined playbooks just as you would do manually so ensure they are properly set and configured.
 
 ### Splunk installation hook
 
