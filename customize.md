@@ -77,16 +77,37 @@ Now you can place your custom roles and playbooks without interfering with the m
 
 PORS allows to hook into some of its processes. This is useful if you want to extend functionality in PORS without changing the main code base (or waiting until it gets included).
 
-### VM-Deployment: System hook
+### System/VM-Deployment
+
+#### TASKS hook
 
 When a system gets deployed by PORS you can add tasks once it has booted and setup. That means PORS will deploy, add disks, format disks, reboots and once booted and before doing anything else you can add your own tasks.
 
 Activation:<br/>
-`/opt/pors_data/inventories/<environment>/group_vars/all/custom_tasks.yml` -> set `system_tasks = True`
+`/opt/pors_data/inventories/<environment>/group_vars/all/hooks.yml` -> set `hook_system_tasks = True`
 
 From now on PORS will execute `/opt/pors_data/custom/roles/custom_system/tasks/main.yml` which you need to create first of course. It gets included as an ansible role so you do not need to care about hosts, users etc (usually). All jobs here will be executed as user `root` so keep that in mind.
 
 Hint: Best practice is using the main.yml to just `include` the real tasks yml files.
+
+#### PLAYBOOK hook
+
+Additionally or instead of using custom tasks PORS also allows to specify one or multiple playbooks. That means PORS will deploy, add disks, format disks, reboots and once booted and before doing anything else you can add your own playbooks.
+
+Pre-Requisites:
+- ensure your playbooks `hosts:` key is either set to `all` or use `hosts: "{{ server_hostname }}"` (recommended)
+
+Activation:
+- `/opt/pors_data/inventories/<environment>/group_vars/all/hooks.yml` -> set
+~~~
+hook_system_playbook:
+    - playbook1.yml
+    - subdir/playbook2.yml
+~~~
+The path to your playbooks must be in `/opt/pors_data/custom/playbooks` or a sub directory within (see above for a config example then).
+The playbook must be added in the above ansible list format in order to make it work (even when just adding 1 playbook).
+
+From now on PORS will execute the defined playbooks just as you would do manually so ensure they are properly set and configured
 
 ### Splunk installation hook
 
