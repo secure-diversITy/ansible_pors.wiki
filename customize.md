@@ -92,7 +92,7 @@ Hint: Best practice is using the main.yml to just `include` the real tasks yml f
 
 #### PLAYBOOK hook
 
-Additionally or instead of using custom tasks PORS also allows to specify one or multiple playbooks. That means PORS will deploy, add disks, format disks, reboots and once booted and before doing anything else you can add your own playbooks.
+Additionally or instead of using custom tasks PORS also allows to specify one or multiple playbooks during the VM deployment. That means PORS will deploy, add disks, format disks, reboots and once booted and before doing anything else you can add your own playbooks.
 
 Pre-Requisites:
 - ensure your playbooks `hosts:` key is either set to `all` or use `hosts: "{{ server_hostname }}"` (recommended)
