@@ -77,6 +77,15 @@ Now you can place your custom roles and playbooks without interfering with the m
 
 PORS allows to hook into some of its processes. This is useful if you want to extend functionality in PORS without changing the main code base (or waiting until it gets included).
 
+### General execution order
+
+System (part of VM deployment)
+1. Playbook hook
+1. Tasks hook
+
+Splunk installation (not part of VM deployment)
+1. splunk installation hook
+
 ### System/VM-Deployment
 
 #### TASKS hook
