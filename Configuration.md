@@ -2,10 +2,34 @@
 
 open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if needed. Here some good examples:
 
-* **ADIR** (if not using /opt/pors)
-* **DATADIR** (if not using /opt/pors_data)
+* **ADIR** (<-- highly recommended not changing this as this might break things)
+* **DATADIR** (<-- highly recommended not changing this as this might break things)
 * **EDITBIN** (if you want to use another editor when editing system local configs)
 * **DEFSPLAPIADMIN** (this user here requires admin perms in splunk. credentials will be requested when needed.)
+
+# PORS data directory (/opt/pors_data)
+
+You should have created that directory already but it is highly recommended to connect this directory to a remote git repository. This way you can not just keep track what and who changed something but also using that as a live backup which just works transparently in the background while using PORS.
+
+If you do **not** plan to push your PORS data directory to a git repo (why?) then you do not need to do anything and just continue with the next topic.
+
+**If you plan to let PORS auto-push any local changes you just need to do the following:**
+
+1. Initialize your PORS data dir as a git repo
+~~~
+cd /opt/pors_data
+git init
+git branch -m main
+~~~
+2. connect a remote repository with the PORS data dir:
+~~~
+git remote add origin <REPO-URL>
+~~~
+3. enable auto-push in `/opt/pors_data/inventories/<target-env>/group_vars/all/pors.yml`:
+~~~
+git_pors_data_push: yes
+~~~
+4. from now on PORS will push any changes automatically on program exit
 
 # Inventories (/opt/pors_data/inventories)
 
