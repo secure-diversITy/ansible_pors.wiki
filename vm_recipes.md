@@ -4,7 +4,7 @@ PORS uses hardware config profiles which can easily extended and even re-played 
 
 The setup is simple:
 
-`cp EXAMPLES/vm_recipes /opt/pors_data/`
+`cp -a EXAMPLES/vm_recipes /opt/pors_data/`
 
 vm_recipes contains a `defaults` folder which should not be changed. Feel free to choose other folder names (e.g. _siteX_vmware_ or _googlecp_ ,...). 
 
