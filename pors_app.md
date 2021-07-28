@@ -8,22 +8,25 @@ Even though this app has been adapted to work best when using PORS it can be use
 
 # Download
 
+* from splunk app base (recommended): [here](https://splunkbase.splunk.com/app/5578)
+
 * fresh from the sources: [here](https://github.com/secure-diversITy/splunkapp_sd_pors/releases/latest)
   * note: in order to receive updates from splunkbase later it is required to re-package the correct app path:
     * download & extract the tgz from github
     * rename the folder `splunkapp_sd_pors` to `sd_pors`
     * re-package it `tar cvzf sd_pors.tgz sd_pors`
     * follow the rest of the guide
-* from splunk app base: [here](https://splunkbase.splunk.com/app/5578) **(currently in review so not yet avail!)**
 
 # Installation
 
-on
+where & why:
 
-* your SearchHead (or cluster)
-* a HEC server (which can be the same then the SH of course)
+1. SearchHead (or SHC deployer)<br/> 
+  Purpose: Dashboards, Alerting
+1. Active Input / HEC<br/>
+  Purpose: getting Ansible logs into splunk
 
-how
+how:
 
 * as you would install any splunk app ;)
 
@@ -38,12 +41,21 @@ Any splunk server could act as a HEC (HTTP Event Collector) but as part of your 
 generate a token uuid by executing this on a linux terminal (does not matter where):
 * `uuidgen`
 
-the official way doing that is using:
-* `splunk http-event-collector create pors -uri https://localhost:8089`
+The official way (`splunk http-event-collector create pors -uri https://localhost:8089`) is **not recommended** to use.
+Unfortunately this will create an entry in the splunk hec app (`splunk_httpinput/local/inputs.conf`) and I like to keep things together which belongs together. 
 
-Unfortunately this will create an entry in the splunk hec app (`splunk_httpinput/local/inputs.conf`) and I like to keep things together which belongs together. The above `uuidgen` command produces a unique id like the splunk command does and works as it should.
+The above `uuidgen` command produces a unique id like the splunk command does and works as it should.
 
-### configure by inputs.conf file (recommended)
+### enable HEC tokens
+
+* in the Splunk web UI choose **Data inputs** -> **HTTP Event Collector** -> open "HTTP Event Collector" (do not create a new one)
+* click **Global Settings**:
+  * set **All Tokens** -> **enabled**
+  * uncheck **Enable SSL** (you can leave SSL enabled but check the note below)
+
+### configure the HEC input
+
+#### by inputs.conf file (recommended)
 
 add the following to your `sd_pors/local/inputs.conf`:
 
@@ -55,13 +67,12 @@ index = <your-index-name-here>
 indexes = <your-index-name-here>
 ~~~
 
-### configure by the Splunk web UI
+after restarting splunk (or by using `shelperreload all`) the input will be active.
+
+#### by the Splunk web UI
 
 * in the Splunk web UI choose **Data inputs** -> **HTTP Event Collector** -> open "HTTP Event Collector" (do not create a new one)
-* click **Global Settings**:
-  * set **All Tokens** -> **enabled**
-  * uncheck **Enable SSL** (you can leave SSL enabled but check the note below)
-* now you are able to enable the PORS collector by pressing **enable**
+* enable the PORS collector by pressing **enable**
 * configure the pors collector by pressing **edit**:
    |Option|value|
    |-|-|
@@ -72,8 +83,9 @@ indexes = <your-index-name-here>
 * add this line below the `[http://pors]` stanza within `sd_pors/local/inputs.conf`:
   * `token = <generated-token-uuid>` (see [above](wiki/pors_app/_edit#generate-a-token-uuid))
 
+after restarting splunk (or by using `shelperreload all`) the input will be active.
 
-**Note:**
+### Note regarding SSL
  
 There is currently no way to ignore invalid SSL certificates when using HTTPS on the Splunk HTTP Event Collector. Valid SSL certificates work fine here though.
 If you want to use SSL you have to create a new collector within `sd_pors/local/inputs.conf` (or when using the web UI ensure the context is set to PORA) with the details provided above.
@@ -83,7 +95,7 @@ If you want to use SSL you have to create a new collector within `sd_pors/local/
 
 ### when using PORS
 
-* Create a new `ansible.cfg` within the PORS home directory with just the following content:
+* Adjust your `.ansible.cfg` within the PORS home directory with the following content:
 ~~~
 [defaults]
 callback_whitelist = splunkpors
@@ -96,7 +108,7 @@ obviously replace `<mysplunkinstance.example.com:8088>` with the real splunk HEC
 
 ### when not using PORS
 
-* Create a new `ansible.cfg` within your home directory with just the following content (or globally by editing `/etc/ansible/ansible.cfg`):
+* Create a new `.ansible.cfg` within your home directory with just the following content (or globally by editing `/etc/ansible/ansible.cfg`):
 ~~~
 [defaults]
 callback_whitelist = splunk
