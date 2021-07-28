@@ -1,6 +1,6 @@
 ## Initialize `vm_recipes`
 
-PORS uses hardware config profiles which can easily extended and even re-played (Infrastructure as code). PORS will also keep the full history of changes within which can be also configured to get [auto-pushed to a git server](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#pors-data-directory-optpors_data). This way you can document, audit and re-use all your deployments easily.
+PORS uses hardware config profiles which can easily extended and even re-played (Infrastructure as code). PORS will also track the full history of changes within which can be also configured to get [auto-pushed to a git server](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#pors-data-directory-optpors_data). This way you can document, audit and re-use all your deployments fully automatically.
 
 The setup is simple:
 
