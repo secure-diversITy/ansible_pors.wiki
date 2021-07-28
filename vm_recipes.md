@@ -16,7 +16,8 @@ Start PORS and select the folder name you have just created to use your own set 
 
 ## Re-Play (Infrastructure as code)
 
-Once you have deployed a host PORS will save the config within: `vm_recipes/<source>_IaC/pors_hardware-config_<hostname>` . 
+Once you have deployed a host PORS will save the config in:<br/>
+`vm_recipes/<source>_IaC/pors_hardware-config_<hostname>`
 
 Example:
 * you have created the folder `vm_recipes/production` and a hardware profile within
