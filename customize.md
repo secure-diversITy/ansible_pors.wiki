@@ -118,7 +118,7 @@ From now on PORS will execute the defined playbooks just as you would do manuall
 
 ### Splunk installation hook
 
-Regardless how a system has been deployed (by PORS or any other) you can use PORS to install splunk. A splunk installation will not configure a splunk role or is doing any other specific splunk configuration but some basic configuration happens always like adding the defined `splunk.secret` file. 
+Regardless how a system has been deployed (by PORS or any other) you can use PORS to install splunk. A splunk **installation** itself will not **configure** (e.g. a splunk role) or is doing any other specific splunk configuration but some basic configuration happens always like adding the defined `splunk.secret` file. 
 
 This hook will run after the splunk tar has been unpacked and before doing anything else (i.e. even before starting splunk the first time). The defined splunk user has been added already as well so if needed you can do tasks as that user as well (see next lines).
 
@@ -126,5 +126,18 @@ Activation:<br/>
 `/opt/pors_data/inventories/<environment>/group_vars/all/hooks.yml` -> set `hook_post_install_splunk = True`
 
 From now on PORS will execute `/opt/pors_data/custom/roles/custom_post_install_splunk/tasks/main.yml` which you need to create first of course. It gets included as an ansible role so you do not need to care about hosts, users etc (usually). All jobs here will be executed as user `root` so keep that in mind or/and use `become` + `become_user` to change to the splunk user.
+
+Hint: Best practice is using the main.yml to just `include` the real tasks yml files.
+
+### CRIBL logstream installation hook
+
+Regardless how a system has been deployed (by PORS or any other) you can use PORS to install cribl logstream. A logstream **installation** itself will not **configure** or is doing any other specific logstream configurations. 
+
+This hook will run after the logstream tar has been unpacked and before doing anything else (i.e. even before starting logstream the first time). The defined logstream user has been added already as well so if needed you can do tasks as that user as well (see next lines).
+
+Activation:<br/>
+`/opt/pors_data/inventories/<environment>/group_vars/all/hooks.yml` -> set `hook_post_install_cribl = True`
+
+From now on PORS will execute `/opt/pors_data/custom/roles/custom_post_install_cribl/tasks/main.yml` which you need to create first of course. It gets included as an ansible role so you do not need to care about hosts, users etc (usually). All jobs here will be executed as user `root` so keep that in mind or/and use `become` + `become_user` to change to the splunk user.
 
 Hint: Best practice is using the main.yml to just `include` the real tasks yml files.
