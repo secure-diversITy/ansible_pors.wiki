@@ -10,7 +10,23 @@ vm_recipes contains a `defaults` folder which should not be changed. Feel free t
 
 PORS will look into this folder and offer what it can find (no sub-dirs here, so `vm_recipes/vmware` is fine but `vm_recipes/vmware/foo/` is not).
 
-So to bring up a new set of default configs simply do: `cp -a /opt/pors_data/vm_recipes/defaults /opt/pors_data/vm_recipes/vmware` and adjust the settings you want there.
+So to bring up a new set of default configs simply do: <br/>`cp -a /opt/pors_data/vm_recipes/defaults /opt/pors_data/vm_recipes/vmware` <br/>and adjust the settings you want there.
+
+Naming convention:
+~~~
+pors_hardware-config_common.config --> the default config which get parsed by all profiles FIRST. specify all your common settings here
+pors_hardware-config_<server-role-name>.config --> server role specific config (can be adjusted during the deployment process)
+~~~
+
+Available server roles can be found in the variable: [VALIDROLES](https://secure-diversity.github.io/pors/pors_8sh.html#a7d3474bbe32275b0183da7269c7d0c66)
+
+Examples:
+~~~~
+pors_hardware-config_deployer.config
+pors_hardware-config_masternode.config
+pors_hardware-config_peernode.config
+pors_hardware-config_shcmember.config
+~~~~
 
 Start PORS and select the folder name you have just created to use your own set of hw defaults.
 
