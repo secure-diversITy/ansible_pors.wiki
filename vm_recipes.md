@@ -13,10 +13,10 @@ PORS will look into this folder and offer what it can find (no sub-dirs here, so
 So to bring up a new set of default configs simply do: <br/>`cp -a /opt/pors_data/vm_recipes/defaults /opt/pors_data/vm_recipes/vmware` <br/>and adjust the settings you want there.
 
 Naming convention:
-~~~
-pors_hardware-config_common.config --> the default config which get parsed by all profiles FIRST. specify all your common settings here
-pors_hardware-config_<server-role-name>.config --> server role specific config (can be adjusted during the deployment process)
-~~~
+
+* `pors_hardware-config_common.config`<br/>the default config which get parsed by all profiles FIRST. specify all your common settings here.
+
+* `pors_hardware-config_<server-role-name>.config`<br/>server role specific config (can overwrite common config and can also be adjusted during the deployment process)
 
 Available server roles can be found in the variable: [VALIDROLES](https://secure-diversity.github.io/pors/pors_8sh.html#a7d3474bbe32275b0183da7269c7d0c66)
 
