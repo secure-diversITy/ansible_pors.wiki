@@ -17,11 +17,10 @@ Here you can find the current progress and what has been tested / verified in th
 |shelper|100%||
 |splunkd|100%||
 |----|----||
-|Upgrade|90%|Guided-Upgrade|
-|VM-Management|80%|vSphere,add/format disk menus (likely go deprecated anyways)|
+|Upgrade|100%||
+|VM-Management|100%||
 |Install (splunk)|100%||
-|Install (cribl)|0%|untested|
+|Install (cribl)|100%||
 |Configure|100%||
-|Cluster||unfinished|
 |----|-----||
-|Ansible v2 compatibility|90%||
+|Ansible v2 compatibility|100%||
