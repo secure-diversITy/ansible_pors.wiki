@@ -4,7 +4,7 @@
 
 PORS comes with 3 static names for managing your environments: `production|staging|development`. If that does not fit your naming schemes simply add new environment names!
 
-First of all you need to define an environment name. Avoid dashes within, Ansible don't like that ;) <br/>
+First of all you need to define an environment name. Avoid dashes within, Ansible doesn't like that ;) <br/>
 As an example we use here the new environment name `testing`:
 
 1. ensure you are the PORS user: `sudo su - pors` 
