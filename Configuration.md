@@ -1,3 +1,15 @@
+# ansible.cfg
+
+First of all you need to copy the ansible configuration file in the PORS' users home directory. This step is mandatory and PORS will reject to start if that is missing.
+
+As your PORS user (usually `pors`) do that:
+
+~~~
+sudo su - pors
+cd /opt/pors
+cp EXAMPLES/ansible.cfg ~/ansible.cfg
+~~~
+
 # ${HOME}/.pors/vars
 
 open the file **_${HOME}/.pors/vars_** in an editor and adjust variables if needed. Here some good examples:
