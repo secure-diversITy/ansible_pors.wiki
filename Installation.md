@@ -2,15 +2,14 @@
 
 Basically PORS can run wherever you like - as long as the requirements are met and the system can reach everything it needs to (depends on what you want to do with PORS).
 
-PORS also does not conflict with a splunk installation and does not need much resources.
-
-In an existing splunk> environment it might be installed on the MC (aka DMC, aka Management Console, aka Monitoring Console) but if possible it is recommended to let it run dedicated on the OS of your choice instead.
+It is recommended using a dedicated system for PORS even though in an existing splunk> environment it might be installed on the MC (aka DMC, aka Management Console, aka Monitoring Console).
 
 The following is the recommended setup for your PORS server:
 
 ## Hardware / System
 
-PORS can run on any modern Linux OS you like (tested on **RHEL, CentOS, SuSE**).
+PORS can run on any modern Linux OS you like (**tested on: RHEL, CentOS, SuSE**).<br/>
+The target systems which should be managed by PORS can be any current Linux OS while it has been tested on RHEL, CentOS, SuSE only.
 
 For the rest checkout the following table:
 
@@ -20,14 +19,17 @@ For the rest checkout the following table:
 |**RAM***|768 MB|2 GB|4 GB|
 |**Network***|100Mbps|1Gbps|>1Gbps|
 |**Disk***|2 x 20GB|2 x 20GB|2 x 20GB|
+|**Where***|parallel on an existing system|parallel or dedicated|dedicated|
 
 _*CPU:_<br/>_CPU power is mainly needed when it comes to multi-tasks actions like for example installing or upgrading splunk. So it depends on your usage, of course. Let's say you want to setup just one environment but then only adding a new system from time to time the minimum settings is likely enough. If you re-deploy every week 10 new systems or re-create new environments then you can save time by using more CPU cores._
 
-_*RAM:_<br/> The actual minimum depends on your OS choice and if you run any other applications (not recommended) ont the same machine
+_*RAM:_<br/> _The actual minimum depends on your OS choice and if you run any other applications (not recommended) ont the same machine_
 
 _*Network:_<br/>_your network speed can be a (first) bottleneck when it comes to do heavy tasks like installing/upgrading splunk/cribl: so the recommendation is here "as fast as possible" :)_
 
 _*Disk:_<br/>_See next topic_
+
+_*Where:_<br/>_As mentioned above you can install PORS even in parallel to an existing server (e.g the splunk MC or another complete different server). Regardless whenever possible it is recommended to have it run dedicated even when starting small (from experience landscapes grow / not shrink usually and even though it is simple to migrate PORS from one server to another it might be better starting with a small VM which can be extended when needed instead). Other then that: PORS has no known issues with any application when run in parallel - so it is all about resources and ease for administrating._
 
 #### Disks/Partitions
 
