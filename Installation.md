@@ -170,6 +170,12 @@ That will allow the user `ansible-pors` (adjust if needed) to execute any comman
 
 On the other site some tasks won't actually require root permissions at all, e.g. when you just want to use the App deployment feature of PORS it should work even without full root permissions while this is completely untested.
 
+## TTY in sudoers
+
+Ensure the following is **not set** in your sudoers config:
+
+`Defaults requiretty`
+
 # PORS app
 
 check the PORS app installation guide here: [PORS Splunk App](pors_app)
