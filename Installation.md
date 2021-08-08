@@ -142,7 +142,7 @@ sudo su - pors
 ssh-keygen -a 100 -t ed25519 -N '' -f ~/.ssh/id_ed25519
 ~~~
 
-Adding the public key to the PORS vault variable: `vault_ssh_pubkey_pors` will enable the deployment of that key into ~/.ssh/authorized_keys on remote servers - where supported (e.g. during proxmox VM deployment):
+Adding the public key to the PORS vault variable: `vault_ssh_pubkey_pors` will enable the deployment of that key into `~/.ssh/authorized_keys` on remote servers - where supported (e.g. during proxmox VM deployment):
 ~~~
 cat ~/.ssh/id_ed25519.pub
 ~~~
