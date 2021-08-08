@@ -148,19 +148,6 @@ If your environment is not supported by the automatic approach you have to ensur
 cat ~/.ssh/id_ed25519.pub
 ~~~
 
-## splunk user account
-
-Accessing your git server will happen as the defined splunk user from the remote machine. Some git repositories require having a SSH key set up even for reading an org/project and even if you do not have that requirement it is recommended following this step regardless.
-
-First of all generate (e.g on the PORS server) a new temporary SSH key:
-
-1. `ssh-keygen -a 100 -t ed25519 -N '' -f privkey.pem`
-1. `cat privkey.pem | tr -d '\n'` (in your [VAULT](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#encryption-aka-vault) set "vault_ssh_**privkey**_splunk" with this output)
-1. `ssh-keygen -y -f privkey.pem` (in your [VAULT](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#encryption-aka-vault) set "vault_ssh_**pubkey**_splunk" with this output)
-1. `rm privkey.pem`
-
-The private key will be pushed automatically to any splunk instance when doing a "Configure" task within PORS.
-
 # PORS app
 
 check the PORS app installation guide here: [PORS Splunk App](pors_app)
