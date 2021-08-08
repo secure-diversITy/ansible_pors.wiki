@@ -127,10 +127,47 @@ PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use
 
 `ansible-galaxy collection install community.general`
 
-## PORS app
+# Target servers / VM template requirements
+
+The target server which should be managed by PORS need to be prepared once. When using PORS to deploy a virtual machine set this in your base template. For an existing environment you have to do it once manually.
+
+## PORS ssh account
+
+You are free to choose any username you like for the SSH account on all your servers you want to manage. Just set it up in [pors.yml (pors_ssh_user)](https://github.com/secure-diversITy/ansible_pors/blob/develop/EXAMPLES/inventories/staging/group_vars/all/pors.yml).
+
+Next step is creating a SSH key on your PORS server which will be used to connect:
+
+~~~
+sudo su - pors
+ssh-keygen -a 100 -t ed25519 -N '' -f ~/.ssh/id_ed25519
+~~~
+
+Adding the public key to the PORS vault variable: `vault_ssh_pubkey_pors` will enable the deployment of that key into ~/.ssh/authorized_keys on remote servers - where supported (e.g. during proxmox VM deployment):
+~~~
+cat ~/.ssh/id_ed25519.pub
+~~~
+
+If your environment is not supported by the automatic approach you have to ensure that the above key is set in your OS template and that it gets placed on any existing machine you want to manage with PORS.
+
+## splunk user account
+
+Accessing your git server will happen as the defined splunk user from the remote machine. Some git repositories require having a SSH key set up even for reading an org/project and even if you do not have that requirement it is recommended following this step regardless.
+
+First of all generate (e.g on the PORS server) a new temporary SSH key:
+
+1. `ssh-keygen -a 100 -t ed25519 -N '' -f privkey.pem`
+1. `cat privkey.pem | tr -d '\n'` (in your [VAULT](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#encryption-aka-vault) set "vault_ssh_**privkey**_splunk" with this output)
+1. `ssh-keygen -y -f privkey.pem` (in your [VAULT](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration#encryption-aka-vault) set "vault_ssh_**pubkey**_splunk" with this output)
+1. `rm privkey.pem`
+
+The private key will be pushed automatically to any splunk instance when doing a "Configure" task within PORS.
+
+## PORS permissions
+
+# PORS app
 
 check the PORS app installation guide here: [PORS Splunk App](pors_app)
 
-## Configuration
+# Configuration
 
 Go on here: [Configuration](https://github.com/secure-diversITy/ansible_pors/wiki/Configuration)
