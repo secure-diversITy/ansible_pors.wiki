@@ -133,6 +133,8 @@ The target servers which should be managed by PORS need to be prepared once. Whe
 
 ## PORS ssh account
 
+### general
+
 You are free to choose any username you like for the SSH account on all your servers you want to manage. Just set it up in [pors.yml (pors_ssh_user)](https://github.com/secure-diversITy/ansible_pors/blob/develop/EXAMPLES/inventories/staging/group_vars/all/pors.yml).
 
 Next step is creating a SSH key on your PORS server which will be used to connect:
@@ -147,6 +149,27 @@ If your environment is not supported by the automatic approach you have to ensur
 ~~~
 cat ~/.ssh/id_ed25519.pub
 ~~~
+
+### Account note
+
+It is highly recommended to ensure that the PORS user in your OS template or when adding it to your existing servers has no password expiration. If you are able to track password expiration and can ensure that it get extended in time feel free though.
+
+### Permissions
+
+Ansible cannot be limited to specific sudo commands as explained [here](https://docs.ansible.com/ansible/latest/user_guide/become.html#privilege-escalation-must-be-general).
+
+So what permissions are actually required to run PORS on the target servers? It depends - while when not using the recommended approach parts or PORS will not work or even break.
+
+Several tasks require obviously root permissions like VM deployment (add,format disks etc) or setting ulimits but also installing and upgrading splunk as PORS will enable systemd/initd services, create the splunk user and more. 
+
+**TL;DR:**<br/>
+use the recommended approach and set the following in your OS template and / or existing servers:
+
+`echo -e "# Ansible management for the splunk> platform\nansible-pors\tALL=(ALL)\tNOPASSWD: ALL\n" > /etc/sudoers.d/ansible-admin-root`
+
+That will allow the user `ansible-pors` (adjust if needed) to execute any command without prompting for a password.
+
+On the other site some tasks won't actually require root permissions at all, e.g. when you just want to use the App deployment feature of PORS it should work even without full root permissions while this is completely untested.
 
 # PORS app
 
