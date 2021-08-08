@@ -157,8 +157,7 @@ It is highly recommended to ensure that the PORS user in your OS template or whe
 ### Permissions
 
 Ansible cannot be limited to specific sudo commands as explained [here](https://docs.ansible.com/ansible/latest/user_guide/become.html#privilege-escalation-must-be-general).
-
-So what permissions are actually required to run PORS on the target servers? It depends - while when not using the recommended approach parts or PORS will not work or even break.
+So what permissions are actually required to run PORS on the target servers? While parts of PORS would run without full root permissions most features will become useless or even break without it.
 
 Several tasks require obviously root permissions like VM deployment (add,format disks etc) or setting ulimits but also installing and upgrading splunk as PORS will enable systemd/initd services, create the splunk user and more. 
 
