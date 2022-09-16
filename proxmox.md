@@ -20,25 +20,60 @@ Basically it should be just (as your user "pors"):
 pip3 install --user requests
 pip3 install --user virtualenv
 pip3 install --user proxmoxer
-ansible-galaxy collection install community.general
+ansible-galaxy collection install -f community.general
 ~~~
 
 # Configuration
 
 ## Proxmox VE
 
-### dynamic inventory
+### User / Token concept
+
+You always need a regular user account first and then create a token bound to that user. **BUT:** The user always needs **at least the same permissions** then the token - so the user never can have **less** permissions then the api token.
+
+In other words: you cannot set minimal permissions for the user account and some wider permissions for the api token. ONLY the other way around so you **can** limit the api token **more then the user** account (when you select _**privilege separation**_ within the api token).
 
 If you want to make use of the ansible dynamic inventory feature you cannot use token based authentication (afaik).
-I recommend to use 2 different users: 1 for the inventory 2 for operation tasks.
+I recommend to use 2 different users when you make use of this feature: one for the inventory and the other for the operation tasks by PORS.
 
-Create a regular user on each PVE node with the following permissions:
+Due to the restriction explained above this results in THREE accounts:
 
+1. user A for PORS - when using the dynamic inventory
+1. user B for PORS - used as permission base for the api token
+1. api token for PORS - the actual connection between PORS and PVE
 
-### token based auth
+### Setup Users, Token, Permissions
 
-Create a token API user on each PVE node with the following permissions:
+The following covers all cases above:
 
+1. Create the permission role(s) on the PVE `datacenter(s) -> Permissions -> Roles`:
+   1. if you want to use the dynamic inventory feature:
+      - Role name: `PORS_inventory` (free to choose)
+      - Privileges: `VM.audit` (details: [here](#further-readings))
+   2. regular PORS operations:
+      - Role name: `PORS`  (free to choose)
+      - Privileges: `Datastore.AllocateSpace` `VM.Allocate` `VM.Audit` `VM.Clone` `VM.Config.CDROM` `VM.Config.CPU` `VM.Config.Cloudinit` `VM.Config.Disk` `VM.Config.HWType` `VM.Config.Memory` `VM.Config.Network` `VM.Config.Options` `VM.PowerMgmt` `VM.Snapshot` `VM.Snapshot.Rollback` (details: [here](#further-readings))
+1. Create user account(s) on the PVE `datacenter(s) -> Permissions -> Users`:
+   - username A: `pors-inventory` (free to choose)
+   - username B: `ansible-pors` (free to choose)
+1. Create an API token for that user on the PVE `datacenter(s) -> Permissions -> API tokens`:
+   - select the username B (`ansible-pors`) from the previous step
+   - id: `PORS` (free to choose)
+   - privilege separation: `enabled`
+   - expire: `never`
+1. Finally set the actual permissions on the PVE `datacenter(s) -> Permissions`:
+   1. regular operations:
+      - click `Add -> API token permission`
+      - Path: `/` (usually but depends on your installation)
+      - select the API token created in the previous step
+      - Role: `PORS`
+      - Propagate: `enabled`
+   1. if you want to use the dynamic inventory feature:
+      - click` Add -> User permission`
+      - Path: `/` (usually but depends on your installation)
+      - select the username A (`pors-inventory`) created in the previous step
+      - Role: `PORS_inventory`
+      - Propagate: `enabled`
 
 ## PORS
 
@@ -61,3 +96,7 @@ adjust `target_env` (if needed)
 ### init the default `vm_recipes`
 
 see [VM recipes](vm_recipes) to initialize the default and your custom hardware configuration settings.
+
+# Further readings
+
+- API browser: https://pve.proxmox.com/pve-docs/api-viewer
