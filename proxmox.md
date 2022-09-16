@@ -77,7 +77,9 @@ The following covers all cases above:
 
 ### Prepare the clone template(s)
 
-PORS expects a VM / template as a base to clone from. Any operating system which supports [cloud-init](https://cloudinit.readthedocs.io/) can be used for that. The recommended approach is using a ready-to-use cloud image, e.g. Ubuntu provides them [here](https://cloud-images.ubuntu.com/). The Guide by Proxmox itself can be found [here](https://pve.proxmox.com/wiki/Cloud-Init_Support).
+PORS expects a VM / template as a base to clone from. Any operating system which supports [cloud-init](https://cloudinit.readthedocs.io/) can be used for that. The recommended approach is preparing your own VM as this is the only way you can be safe it works as it should and it contains what you want.
+
+For a quick setup you might want to use a ready-to-use cloud image instead, e.g. Ubuntu provides them [here](https://cloud-images.ubuntu.com/). The Guide by Proxmox itself can be found [here](https://pve.proxmox.com/wiki/Cloud-Init_Support).
 
 There is no further configuration needed inside(!) - usually. PORS makes use of the mentioned cloud-init standard which adds the initial user account, network settings, any packages needed .. and more.
 
