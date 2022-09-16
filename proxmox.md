@@ -75,6 +75,24 @@ The following covers all cases above:
       - Role: `PORS_inventory`
       - Propagate: `enabled`
 
+### Prepare the clone template(s)
+
+PORS expects a VM / template as a base to clone from. Any operating system which supports [cloud-init](https://cloudinit.readthedocs.io/) can be used for that. The recommended approach is using a ready-to-use cloud image, e.g. Ubuntu provides them [here](https://cloud-images.ubuntu.com/).
+
+There is no further configuration needed inside(!) - usually. PORS makes use of the mentioned cloud-init standard which adds the initial user account, network settings, any packages needed .. and more.
+
+Besides cloud-init support there is one requirement for the VM template itself: you have to add the cloudinit image manually unfortunately as the developer which provides the KVM module disabled re-configuring several settings (like ide,scsi, etc) for an already created VM.
+
+So the one-time (for any Operating System you want to support) process is:
+
+1. Find a cloud-init supported image of the Operation System of your choice
+1. Create a VM based on that but do NOT boot it (as then cloud-init will initialize already)
+1. Add the CloudInit Drive in the hardware settings of your VM (`VM -> Hardware -> Add -> CloudInit Drive`)
+1. Do NOT set any configuration in that CloudInit Drive
+1. Attach the amount of disks you wanna have (as mentioned above we cannot use the API to add more hard disks etc atm)
+1. Optional / Recommended: Convert the VM to a template
+1. Specify the name of that VM/template in the [group_vars](#configure-proxmox-in-the-variable-section)
+
 ## PORS
 
 ### activate the dynamic inventory
