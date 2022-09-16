@@ -49,10 +49,10 @@ The following covers all cases above:
 1. Create the permission role(s) on the PVE `datacenter(s) -> Permissions -> Roles`:
    1. if you want to use the dynamic inventory feature:
       - Role name: `PORS_inventory` (free to choose)
-      - Privileges: `VM.audit` (details: [here](#further-readings))
+      - Privileges ([details](#further-readings)): `VM.audit`
    2. regular PORS operations:
       - Role name: `PORS`  (free to choose)
-      - Privileges: `Datastore.AllocateSpace` `VM.Allocate` `VM.Audit` `VM.Clone` `VM.Config.CDROM` `VM.Config.CPU` `VM.Config.Cloudinit` `VM.Config.Disk` `VM.Config.HWType` `VM.Config.Memory` `VM.Config.Network` `VM.Config.Options` `VM.PowerMgmt` `VM.Snapshot` `VM.Snapshot.Rollback` (details: [here](#further-readings))
+      - Privileges ([details](#further-readings)): `Datastore.AllocateSpace` `VM.Allocate` `VM.Audit` `VM.Clone` `VM.Config.CDROM` `VM.Config.CPU` `VM.Config.Cloudinit` `VM.Config.Disk` `VM.Config.HWType` `VM.Config.Memory` `VM.Config.Network` `VM.Config.Options` `VM.PowerMgmt` `VM.Snapshot` `VM.Snapshot.Rollback`
 1. Create user account(s) on the PVE `datacenter(s) -> Permissions -> Users`:
    - username A: `pors-inventory` (free to choose)
    - username B: `ansible-pors` (free to choose)
