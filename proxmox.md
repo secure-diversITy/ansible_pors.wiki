@@ -92,7 +92,8 @@ So the one-time (for any Operating System you want to support) process is:
 1. Attach a serial (port 0) device to the VM (`VM -> Hardware -> Add -> Serial Port -> 0`)
    - many cloud images expecting this as set and especially all cloud-init messages will be shown there **only**
 1. Attach the amount of disks you wanna have (as mentioned above we cannot use the API to add more hard disks etc atm)
-1. Optional / Recommended: Convert the VM to a template
+1. Optional / Recommended: Convert the VM to a template (`Rightclick the VM -> Convert to template`)
+   - after this step the VM can be used for cloning ONLY - which avoids unwanted use of the VM etc but also means you cannot change it without creating a new clone of it ("outside" changes are still possible though - just nothing within the booted system)
 1. Specify the name of that VM/template in the [group_vars](#configure-proxmox-in-the-variable-section)
 
 ## PORS
