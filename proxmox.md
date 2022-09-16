@@ -122,3 +122,4 @@ see [VM recipes](vm_recipes) to initialize the default and your custom hardware 
 
 - API browser: [click](https://pve.proxmox.com/pve-docs/api-viewer)
 - Proxmox wiki: [click](https://pve.proxmox.com/wiki/Cloud-Init_Support)
+- Proxmox FAQ: [click](https://pve.proxmox.com/wiki/Cloud-Init_FAQ)
