@@ -83,7 +83,7 @@ PORS allows to hook into some of its processes. This is useful if you want to ex
 
 #### Splunk installation (not part of VM deployment)
 
-1. splunk installation hook
+1. `/opt/pors_data/custom/roles/custom_post_install_splunk/tasks` (_Splunk installation hook_, see next topic)
 
 ### System/VM-Deployment
 
