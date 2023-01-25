@@ -75,11 +75,14 @@ PORS allows to hook into some of its processes. This is useful if you want to ex
 
 ### General execution order
 
-System (part of VM deployment)
-1. Playbook hook
-1. Tasks hook
+#### System / VM-Deployment
 
-Splunk installation (not part of VM deployment)
+1. custom/roles/custom_system/tasks (_TASKS hook_, see next topic)
+2. custom/playbooks (_PLAYBOOK hook_, see next topic)
+3. system_base (`/opt/pors_data/inventories/<environment>/group_vars/all/system_base.yml`)
+
+#### Splunk installation (not part of VM deployment)
+
 1. splunk installation hook
 
 ### System/VM-Deployment
