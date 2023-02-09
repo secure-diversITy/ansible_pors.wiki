@@ -122,11 +122,22 @@ Edit and install the example sudoers file to be able to run PORS as another user
 
 (add/change `User_Alias USERAE=` to your needs. Using groups here is recommended) 
 
-## Ansible extensions
+## Ansible requirements
 
 PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use the following command to install these (mandatory if you plan to install / configure splunk or cribl logstream):
 
-`ansible-galaxy collection install community.general`
+~~~
+cd /opt/pors
+ansible-galaxy install -f -r roles/requirements.yml --force-with-deps
+~~~
+
+and if you plan to use the [Google cloud](googlecp) integration then execute this one, too:
+
+~~~
+cd /opt/pors
+ansible-galaxy install -f -r roles/requirements_gcp.yml --force-with-deps
+~~~
+
 
 # Target servers / OS - template requirements
 
