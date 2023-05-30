@@ -4,7 +4,7 @@ That way you will have it all set when needed.
 
 Of course you can use PORS within your existing environment as long as you prepare your existing systems accordingly.
 
-PORS (since v4.1) comes with a playbook which helps in achieving this. 
+PORS (since v4.1) comes with a playbook (`playbooks/pors/create_pors_user.yml`) which helps in achieving this. 
 
 It will:
 
@@ -26,7 +26,14 @@ It will:
 
 ### Example call:
 
-`ansible-playbook -i /opt/pors_data/inventories/staging/hosts playbooks/pors/create_pors_user.yml --ask-vault-password -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999' -vvv`
+~~~
+ansible-playbook
+   --ask-vault-password
+   -i /opt/pors_data/inventories/staging/hosts
+   playbooks/pors/create_pors_user.yml
+   -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999'
+   -vvv
+~~~
 
 ### Idempotency/What happens when re-executing?
 
