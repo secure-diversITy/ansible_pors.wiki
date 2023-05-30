@@ -27,11 +27,11 @@ It will:
 ### Example call:
 
 ~~~
-ansible-playbook
-   --ask-vault-password
-   -i /opt/pors_data/inventories/staging/hosts
-   playbooks/pors/create_pors_user.yml
-   -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999'
+ansible-playbook \
+   --ask-vault-password \
+   -i /opt/pors_data/inventories/staging/hosts \
+   playbooks/pors/create_pors_user.yml \
+   -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999' \
    -vvv
 ~~~
 
