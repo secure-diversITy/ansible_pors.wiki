@@ -4,6 +4,7 @@
 
 1. [Installation](Installation)
    * [Splunk App](pors_app)
+   * [Create/Update PORS SSH user](create-pors-user)
 1. [Configuration](Configuration)
    * [GIT](git_access)
 1. Cloud setup:
@@ -14,6 +15,7 @@
 
 ##### First steps in PORS
 
+1. [Create/Update PORS SSH user](create-pors-user)
 1. [Deploy your infrastructure](first_deploy)
 1. [Install splunk](install_splunk)
 1. [Configure splunk instances](conf_splunk)
