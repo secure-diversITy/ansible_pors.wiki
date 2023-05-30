@@ -6,6 +6,15 @@ Of course you can use PORS within your existing environment as long as you prepa
 
 PORS (since v4.1) comes with a playbook (`playbooks/pors/create_pors_user.yml`) which helps in achieving this. 
 
+There is one pre-requirement needed within your ansible.cfg (which usually should be `/home/pors/.ansible.cfg`):
+
+~~~
+[ssh_connection]
+ssh_args = -o ControlMaster=auto -o ControlPersist=600s -o PasswordAuthentication=yes -o PreferredAuthentications=publickey,password
+~~~
+
+The new setting here is `-o PasswordAuthentication=yes -o PreferredAuthentications=publickey,password` in order to allow password based authentication.
+
 It will:
 
 1. create a new PORS ssh key (if not done yet) on the PORS server
