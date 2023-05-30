@@ -4,7 +4,7 @@ That way you will have it all set when needed.
 
 Of course you can use PORS within your existing environment as long as you prepare your existing systems accordingly.
 
-PORS (since 4.1) comes with a playbook which helps in achieving this. 
+PORS (since v4.1) comes with a playbook which helps in achieving this. 
 
 It will:
 
