@@ -18,7 +18,7 @@ It will:
 
 ### Required variables:
 - `target`: the target(s) which can be a single or multiple host(s) or ansible groups (syntax identical to `hosts` definition in a playbook)
-- `tmp_ssh_user`: the temporary account which has root permissions
+- `tmp_ssh_user`: any existing account which has root permissions on the target(s)
 - `tmp_ssh_password`: the corresponding password
 
 ### Optional variable:
