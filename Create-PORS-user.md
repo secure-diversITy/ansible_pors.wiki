@@ -8,7 +8,7 @@ PORS (since v4.1) comes with a playbook (`playbooks/pors/create_pors_user.yml`) 
 
 It will:
 
-1. create a new PORS ssh key (if not done yet)
+1. create a new PORS ssh key (if not done yet) on the PORS server
 1. create the PORS user as defined (variable: `pors_ssh_user`, which can be different between PORS environments/inventories) - the user will be created without a password (as PORS uses ssh keys only)
 1. disable account and password expiry
 1. adds the PORS ssh key into authorized_keys of the PORS user
