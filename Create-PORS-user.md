@@ -1,0 +1,33 @@
+### About
+You should ensure you have set the PORS user in your deployment template for new servers.
+That way you will have it all set when needed.
+
+Of course you can use PORS within your existing environment as long as you prepare your existing systems accordingly.
+
+PORS (since 4.1) comes with a playbook which helps in achieving this. 
+
+It will:
+
+1. create a new PORS ssh key (if not done yet)
+1. create the PORS user as defined (variable: `pors_ssh_user`, which can be different between PORS environments/inventories)
+1. disable account and password expiry
+1. adds the PORS ssh key into authorized_keys of the PORS user
+1. gives root permissions (no pw prompt) to the PORS user
+1. test ssh key login
+1. test becoming root
+
+### Required variables:
+- `target`: the target(s) which can be a single or multiple host(s) or ansible groups (syntax identical to `hosts` definition in a playbook)
+- `tmp_ssh_user`: the temporary account which has root permissions
+- `tmp_ssh_password`: the corresponding password
+
+### Optional variable:
+- `username_uid`: the target username and group UID of the PORS user
+
+### Example call:
+
+`ansible-playbook -i /opt/pors_data/inventories/staging/hosts playbooks/pors/create_pors_user.yml --ask-vault-password -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999' -vvv`
+
+### Update/What happens when re-executing?
+
+The tasks are half-idempotent that means some parts will be done again (e.g. disabling account expiry) as there is no Ansible module for it (yet). This is not an issue at all though so you can use the above again on the same target(s). That way you can update e.g the ssh key or change the user UID etc with the same playbook call.
