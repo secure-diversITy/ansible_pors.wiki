@@ -28,6 +28,6 @@ It will:
 
 `ansible-playbook -i /opt/pors_data/inventories/staging/hosts playbooks/pors/create_pors_user.yml --ask-vault-password -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999' -vvv`
 
-### Update/What happens when re-executing?
+### Idempotency/What happens when re-executing?
 
 The tasks are half-idempotent that means some parts will be done again (e.g. disabling account expiry) as there is no Ansible module for it (yet). This is not an issue at all though so you can use the above again on the same target(s). That way you can update e.g the ssh key or change the user UID etc with the same playbook call.
