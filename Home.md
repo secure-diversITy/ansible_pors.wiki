@@ -5,7 +5,7 @@
 
 1. [Installation](Installation)
    * [Splunk App](pors_app)
-   * [Create/Update PORS SSH user](create_pors_user)
+   * [Create/Update PORS SSH user](create-pors-user)
 1. [Configuration](Configuration)
    * [GIT](git_access)
 1. Cloud setup:
