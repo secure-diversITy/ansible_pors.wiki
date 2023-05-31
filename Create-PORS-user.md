@@ -28,21 +28,35 @@ It will:
 ### Required variables:
 - `target`: the target(s) which can be a single or multiple host(s) or ansible groups (syntax identical to `hosts` definition in a playbook)
 - `tmp_ssh_user`: any existing account which has root permissions on the target(s)
-- `tmp_ssh_password`: the corresponding password
 
-### Optional variable:
+### Optional variables:
+- `tmp_ssh_password`*: the corresponding password of `tmp_ssh_user`
 - `username_uid`: the target username and group UID of the PORS user
 
-### Example call:
+_*) while required it is not necessary setting the password as an extra variable on the cmdline. Actually the recommended approach is not(!) setting it on the cmdline so others cannot access that sensitive value. If unset you get prompted so the play becomes interactive. If you need to stay non-interactive you can set it of course - just keep in mind that this might be a breach of security as others having physical access to the PORS server can see it in the process list and/or cmd history of the PORS user account._
 
+### Example calls:
+
+interactive mode (recommended - see above):
 ~~~
 ansible-playbook \
    --ask-vault-password \
    -i /opt/pors_data/inventories/staging/hosts \
    playbooks/pors/create_pors_user.yml \
+   -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm username_uid=99999' \
+   -vvv
+~~~
+
+non-interactive mode (**not** recommended - see above):
+~~~
+ansible-playbook \
+   --vault-password-file /path/to/vaultpassword.file \
+   -i /opt/pors_data/inventories/staging/hosts \
+   playbooks/pors/create_pors_user.yml \
    -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm tmp_ssh_password=abc123 username_uid=99999' \
    -vvv
 ~~~
+
 
 ### Idempotency/What happens when re-executing?
 
