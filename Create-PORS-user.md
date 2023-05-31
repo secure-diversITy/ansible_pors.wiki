@@ -30,10 +30,10 @@ It will:
 - `tmp_ssh_user`: any existing account which has root permissions on the target(s)
 
 ### Optional variables:
-- `tmp_ssh_password`*: the corresponding password of `tmp_ssh_user`
+- `tmp_ssh_password`*: the corresponding password of `tmp_ssh_user` (should be either unspecified or set in your [vault](Configuration#encryption-aka-vault)!)
 - `username_uid`: the target username and group UID of the PORS user
 
-_*) while the variable itself is required it is not necessary setting it as an extra variable on the cmdline. Actually the recommended approach is not(!) setting it on the cmdline so others cannot access that sensitive value. If unset you get prompted so the play becomes interactive. If you need to stay non-interactive you can set it of course - just keep in mind that this might be a breach of security as others having physical access to the PORS server can see it in the process list and/or cmd history of the PORS user account. Another approach would be setting `tmp_ssh_password` as a group/host variable but this is not recommended, too for the same reasons._
+_*) while the variable itself is required it is not necessary setting it as an extra variable on the cmdline. Actually the recommended approach is not(!) setting it on the cmdline so others cannot access that sensitive value. If unset you get prompted so the play becomes interactive. If you need to stay non-interactive you can set `tmp_ssh_password` in your [vault](Configuration#encryption-aka-vault). Only as a last resort specify it on the cmdline - and keep in mind that this might be a breach of security as others having physical access to the PORS server can see it in the process list and/or cmd history of the PORS user account. Do not set `tmp_ssh_password` as a group/host variable for the same reasons._
 
 ### Example calls:
 
@@ -47,7 +47,7 @@ ansible-playbook \
    -vvv
 ~~~
 
-non-interactive mode (**not** recommended - see above):
+fully non-interactive mode (**not** recommended - see above):
 ~~~
 ansible-playbook \
    --vault-password-file /path/to/vaultpassword.file \
