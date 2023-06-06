@@ -69,7 +69,6 @@ Create an ansible user with the following permissions:
  * Guest operations
     * Guest operation modifications
  * Interaction
-    * Pause or Unpause (not used atm)
     * Power off
     * Power on
  * Provisioning
@@ -80,7 +79,6 @@ Create an ansible user with the following permissions:
     * Allow virtual machine files upload
     * Clone template
     * Clone virtual machine
-    * Create template from virtual machine
     * Customize guest
     * Deploy template
     * Mark as template
