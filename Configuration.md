@@ -7,7 +7,7 @@ As your PORS user (usually `pors`) do that:
 ~~~
 sudo su - pors
 cd /opt/pors
-cp EXAMPLES/ansible.cfg ~/ansible.cfg
+cp EXAMPLES/ansible.cfg ~/.ansible.cfg
 ~~~
 
 # ${HOME}/.pors/vars
