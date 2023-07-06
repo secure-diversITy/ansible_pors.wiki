@@ -92,7 +92,7 @@ You can use any username you like (just requires to change the pors variables) b
 ~~~
 useradd pors
 chown pors:pors -R /opt/pors /opt/pors_data /opt/pors_repo
-passwd -x 999999999999 pors
+passwd -x -1 pors
 ~~~
 
 Initialize the PORS variable file (PORSUSER is whatever you chosen as PORS user):
