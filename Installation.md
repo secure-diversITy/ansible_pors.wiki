@@ -78,7 +78,7 @@ dnf install bash vim python3-jmespath python3 openssh git ansible-core dialog py
 
 download & install PORS to `/opt/pors`. 
 
-Note: You can choose another directory but it is recommended to use the default. You need to adjust at least `roles_path` in `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
+Note: You can choose another directory but it is highly recommended to use the default. You need to adjust at least `roles_path` in `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
 
 ~~~
 cd /opt/pors
@@ -87,7 +87,7 @@ git clone https://github.com/secure-diversITy/ansible_pors.git .
 
 Setup the PORS user:
 
-You can use any username you like (just requires to change the pors variables) but it is recommended to use the username `pors`.
+You can use any username you like (just requires to change the pors variables) but it is highly recommended to use the username `pors`. All future references will reference the username `pors` though.
 
 ~~~
 useradd pors
@@ -98,7 +98,7 @@ passwd -x -1 pors
 Initialize the PORS variable file (PORSUSER is whatever you chosen as PORS user):
 
 ~~~
-su - $PORSUSER
+su - pors
 mkdir ${HOME}/.pors/
 cp /opt/pors/EXAMPLES/.pors_vars-example ${HOME}/.pors/vars
 ~~~
