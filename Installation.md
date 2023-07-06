@@ -57,14 +57,20 @@ The following is needed to be installed on your PORS server:
 - `bash` (no other shell supported)
 - `vim`
 - `git` (client)
-- `ansible` (min = 2.8, max = 2.9)
-- `python2-jmespath` if you plan to connect to a git server (gitlab,github)
+- `ansible` (min = 2.8, max = 2.X)
+- `python2-jmespath` or `python3-jmespath` - if you plan to connect to a git server (gitlab,github)
 - `dialog`
 - `python` >= v2.7
 - `python` >= v3.x (required for: Google CP, Proxmox VE, but as v3 is the future more and more things will depend on it)
 - `openssh` (client + server)
 - several standard GNU linux tools like: `grep`, `sed`, `tar`, `cat`
-- python bindings for selinux*: `libselinux-python + libselinux-python3` (RHEL) | `python3-selinux` (SuSE)
+- python bindings for selinux*: depends on your distribution but usually should be one of: <br/>`libselinux-python` or `libselinux-python3` or `python3-libselinux`  or `python3-selinux`
+
+Example call of the above on a recent RHEL/Rocky/AlmaLinux v9: 
+
+~~~
+dnf install bash vim python3-jmespath python3 openssh git ansible-core dialog python3-libselinux
+~~~
 
 (*) _Some ansible modules (like the standard "copy") will require selinux bindings even though you do not make any use of selinux at all. So it is required to have it installed on the PORS server_
 
@@ -75,7 +81,8 @@ download & install PORS to `/opt/pors`.
 Note: You can choose another directory but it is recommended to use the default. You need to adjust at least `roles_path` in `ansible.cfg` but also sudoers and for sure `$HOME/.pors/vars`.
 
 ~~~
-git clone https://github.com/secure-diversITy/ansible_pors.git /opt/pors
+cd /opt/pors
+git clone https://github.com/secure-diversITy/ansible_pors.git .
 ~~~
 
 Setup the PORS user:
