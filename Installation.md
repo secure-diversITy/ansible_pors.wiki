@@ -118,14 +118,15 @@ Basically that means: setup your normal user account and login as that user, the
 
 For convenience you can create this profile alias file `/etc/profile.d/pors.sh` (change PORSPATH and/or PORSINV if needed):
 
-`cp /opt/pors/EXAMPLES/pors-server.profile.d-example /etc/profile.d/pors.sh`
-
+`<switch back to root user>`
+~~~
+cp /opt/pors/EXAMPLES/pors-server.profile.d-example /etc/profile.d/pors.sh
+~~~
 
 #### sudoers config
 
 Edit and install the example sudoers file to be able to run PORS as another user (required).
 
-`<switch back to root user>`
 ~~~
 cp /opt/pors/EXAMPLES/pors-server.sudoers.d-example /etc/sudoers.d/pors
 ~~~
