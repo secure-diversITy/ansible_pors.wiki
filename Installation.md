@@ -125,7 +125,10 @@ For convenience you can create this profile alias file `/etc/profile.d/pors.sh` 
 
 Edit and install the example sudoers file to be able to run PORS as another user (required).
 
-`cp /opt/pors/EXAMPLES/pors-server.sudoers.d-example /etc/sudoers.d/pors`
+`<switch back to root user>`
+~~~
+cp /opt/pors/EXAMPLES/pors-server.sudoers.d-example /etc/sudoers.d/pors
+~~~
 
 (add/change `User_Alias USERAE=` to your needs. Using groups here is recommended) 
 
