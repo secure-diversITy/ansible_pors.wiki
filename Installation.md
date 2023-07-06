@@ -138,6 +138,7 @@ cp /opt/pors/EXAMPLES/pors-server.sudoers.d-example /etc/sudoers.d/pors
 PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use the following command to install these (mandatory if you plan to install / configure splunk or cribl logstream):
 
 ~~~
+sudo su - pors
 cd /opt/pors
 ansible-galaxy install -f -r roles/requirements.yml --force-with-deps
 ~~~
@@ -145,6 +146,7 @@ ansible-galaxy install -f -r roles/requirements.yml --force-with-deps
 and if you plan to use the [Google cloud](googlecp) integration then execute this one, too:
 
 ~~~
+sudo su - pors
 cd /opt/pors
 ansible-galaxy install -f -r roles/requirements_gcp.yml --force-with-deps
 ~~~
