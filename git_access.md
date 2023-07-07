@@ -6,7 +6,7 @@ PORS's app management can access your own or any public git server in order to f
 
 ### git user account
 
-Accessing your git server will happen as the defined splunk user from the remote machine. Some git repositories require having a SSH key set up even for reading an org/project and even if you do not have that requirement it is recommended following this step regardless.
+Accessing your git server will happen as the defined **splunk** user from the **remote** machine (i.e not the PORS user). Some git repositories require having a SSH key set up even for reading an org/project and even if you do not have that requirement it is recommended following this step regardless.
 
 First of all generate (e.g on the PORS server) a new temporary SSH key:
 
