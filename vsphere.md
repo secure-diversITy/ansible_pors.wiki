@@ -66,6 +66,8 @@ Create an ansible user with the following permissions:
     * privilege.VirtualMachine.Config.Unlock.label
  * Edit Inventory
     * Create from existing
+    * _optional:_ Remove (if you want to allow PORS to redistribute a VM)
+    * _optional:_ Unregister (if you want to allow PORS to redistribute a VM)
  * Guest operations
     * Guest operation modifications
  * Interaction
