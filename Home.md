@@ -23,7 +23,7 @@
 ### Maintenance tasks in PORS
 
 * [Create/Update PORS SSH user](create_pors_user) (e.g. for existing systems where no PORS account exists)
-* [Upgrade splunk](upgrade_splunk)
+* [Upgrade splunk](upgrade_splunk_cribl)
 * [App Management](app_management)
 * [Manage system/local anywhere](system_local_mgm)
 
