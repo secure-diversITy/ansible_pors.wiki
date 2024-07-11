@@ -141,6 +141,12 @@ PORS uses some ansible galaxy collections by the community (e.g. pam_limit). Use
 sudo su - pors
 cd /opt/pors
 ansible-galaxy install -f -r roles/requirements.yml --force-with-deps
+
+# older ansible versions (v2.9 and earlier) cannot handle requirement files
+# if you are on such an old version do this instead:
+# 1. cat roles/requirements.yml # -> identify all collection names
+# 2. ansible-galaxy collection install <collection1> <collection2> ...
+# e.g.: "ansible-galaxy collection install community.general community.crypto ansible.posix"
 ~~~
 
 and if you plan to use the [Google cloud](googlecp) integration then execute this one, too:
