@@ -40,7 +40,7 @@ _*) while the variable itself is required it is not necessary setting it as an e
 interactive mode (recommended - see above):
 ~~~
 ansible-playbook \
-   --ask-vault-password \
+   --ask-vault-pass \
    -i /opt/pors_data/inventories/staging/hosts \
    playbooks/pors/create_pors_user.yml \
    -e 'target=myhostname.somewhere.local tmp_ssh_user=tmpadm username_uid=99999' \
