@@ -15,7 +15,14 @@ ssh_args = -o ControlMaster=auto -o ControlPersist=600s -o PasswordAuthenticatio
 
 The new setting here is `-o PasswordAuthentication=yes -o PreferredAuthentications=publickey,password` in order to allow password based authentication.
 
-It will:
+The other pre-requirement is to initialize the authorized keys file for PORS:
+
+~~~
+mkdir -p /opt/pors_repo/common/ssh
+cp ~/.ssh/ansible-pors_ed25519.pub /opt/pors_repo/common/ssh/authorized_keys_ansible-pors
+~~~
+
+The playbook will:
 
 1. create a new PORS ssh key (if not done yet) on the PORS server
 1. create the PORS user as defined (variable: `pors_ssh_user`, which can be different between PORS environments/inventories) - the user will be created without a password (as PORS uses ssh keys only)
