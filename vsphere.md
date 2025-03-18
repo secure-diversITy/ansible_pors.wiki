@@ -12,7 +12,11 @@ This way you can use the full potential of PORS:
 
 For the latest guide checkout: [Ansible for VMware](https://docs.ansible.com/ansible/latest/scenario_guides/vmware_scenarios/vmware_intro.html)
 
-Basically it should be just: 
+Basically it should be just:
+
+`ansible-galaxy collection install community.vmware`
+
+and:
 
 `pip install --upgrade git+https://github.com/vmware/vsphere-automation-sdk-python.git` 
 
