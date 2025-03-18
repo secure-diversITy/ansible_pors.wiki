@@ -149,7 +149,14 @@ ansible-galaxy install -f -r roles/requirements.yml --force-with-deps
 # e.g.: "ansible-galaxy collection install community.general community.crypto ansible.posix"
 ~~~
 
-and if you plan to use the [Google cloud](googlecp) integration then execute this one, too:
+... if you plan to use the [vSphere](vsphere) integration, then also execute:
+```
+sudo su - pors
+cd /opt/pors
+ansible-galaxy collection install community.vmware
+```
+
+... if you plan to use the [Google cloud](googlecp) integration then also execute:
 
 ~~~
 sudo su - pors
