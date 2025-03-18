@@ -10,7 +10,7 @@ This way you can use the full potential of PORS:
 
 # Installation
 
-For the latest guide checkout: [Ansible for VMware](https://docs.ansible.com/ansible/latest/scenario_guides/vmware_scenarios/vmware_intro.html)
+For the latest guide checkout: [Ansible for VMware](https://galaxy.ansible.com/ui/repo/published/community/vmware/docs/)
 
 Basically it should be just:
 
